@@ -1,3 +1,4 @@
+import { libelleRemiseBon, motifBonCommande } from './offres'
 // Échappe le texte saisi par les clients avant de l'insérer dans la page imprimable.
 function esc(value) {
   return String(value ?? '')
@@ -76,7 +77,7 @@ export function printBonDeCommande(commande, lignes) {
           }
           ${
             commande.remise_bon > 0
-              ? `<tr><td colspan="3" style="padding:6px 4px;">Bon d'achat</td><td style="padding:6px 4px;text-align:right;">-${Number(commande.remise_bon).toFixed(2)} €</td></tr>`
+              ? `<tr><td colspan="3" style="padding:6px 4px;">${libelleRemiseBon(motifBonCommande(commande))}</td><td style="padding:6px 4px;text-align:right;">-${Number(commande.remise_bon).toFixed(2)} €</td></tr>`
               : ''
           }
           ${

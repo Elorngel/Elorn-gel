@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useOrders } from '../hooks/useOrders'
 import { printBonDeCommande } from '../lib/printOrder'
+import { libelleRemiseBon, motifBonCommande } from '../lib/offres'
 
 const STATUTS = [
   { value: 'nouvelle', label: 'Nouvelle' },
@@ -156,7 +157,7 @@ export default function OrdersPanel() {
                   {order.remise_bon > 0 && (
                     <tr className="text-forest">
                       <td className="py-1.5 font-body" colSpan={3}>
-                        Bon d'achat
+                        {libelleRemiseBon(motifBonCommande(order))}
                       </td>
                       <td className="py-1.5 text-right font-tag font-semibold">-{Number(order.remise_bon).toFixed(2)} €</td>
                     </tr>

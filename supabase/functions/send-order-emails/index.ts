@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
     if (!/^[0-9a-f-]{36}$/i.test(commandeId)) return json({ ok: false, erreur: 'Commande inconnue.' }, 400)
 
     const [{ data: commande }, { data: ligneAdmin }] = await Promise.all([
-      admin.from('commandes').select('*, commande_lignes(*)').eq('id', commandeId).maybeSingle(),
+      admin.from('commandes').select('*, commande_lignes(*), bons_achat(motif)').eq('id', commandeId).maybeSingle(),
       admin.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(),
     ])
     const estAdmin = !!ligneAdmin

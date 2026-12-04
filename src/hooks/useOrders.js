@@ -11,7 +11,7 @@ export function useOrders() {
 
     const { data: commandes, error: commandesError } = await supabase
       .from('commandes')
-      .select('*')
+      .select('*, bons_achat(motif)')
       .order('created_at', { ascending: false })
 
     if (commandesError) {

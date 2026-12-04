@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { useSiteSettings } from '../hooks/useSiteSettings'
 import { supabase } from '../lib/supabaseClient'
 import { printBonDeCommande } from '../lib/printOrder'
-import { MOTIFS_BON, euros, eurosTexte, lienParrainage } from '../lib/offres'
+import { MOTIFS_BON, euros, eurosTexte, lienParrainage, libelleRemiseBon, motifBonCommande } from '../lib/offres'
 import { aller } from '../lib/navigation'
 import { useSeo } from '../lib/seo'
 import MotDePasseOublie from '../components/MotDePasseOublie'
@@ -113,7 +113,7 @@ function MesCommandes({ userId }) {
   useEffect(() => {
     supabase
       .from('commandes')
-      .select('*, commande_lignes(*)')
+      .select('*, commande_lignes(*), bons_achat(motif)')
       .eq('client_id', userId)
       .order('created_at', { ascending: false })
       .then(({ data }) => setCommandes(data || []))
@@ -174,7 +174,7 @@ function MesCommandes({ userId }) {
                     )}
                     {c.remise_bon > 0 && (
                       <tr>
-                        <td className="py-1 font-body text-forest">Bon d'achat</td>
+                        <td className="py-1 font-body text-forest">{libelleRemiseBon(motifBonCommande(c))}</td>
                         <td />
                         <td className="py-1 text-right font-tag text-forest">-{euros(c.remise_bon)}</td>
                       </tr>

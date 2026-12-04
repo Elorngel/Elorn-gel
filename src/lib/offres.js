@@ -1,6 +1,12 @@
 import { urlParrainage } from './adresses'
 
 // Libellés des bons d'achat (parrainage, anniversaire…), utilisés dans le panier, « Mon compte » et l'admin.
+// Libellé de la remise d'un bon sur une commande (04/12/2026) : « Parrainage » pour les bons de parrainage.
+export const libelleRemiseBon = (motif) =>
+  String(motif || '').startsWith('parrainage') ? 'Parrainage' : motif === 'anniversaire' ? 'Bon anniversaire' : "Bon d'achat"
+// Motif du bon utilisé sur une commande (chargée avec « bons_achat(motif) »).
+export const motifBonCommande = (c) => (Array.isArray(c?.bons_achat) ? c.bons_achat[0]?.motif : c?.bons_achat?.motif) || c?.motif_bon
+
 export const MOTIFS_BON = {
   parrainage_filleul: 'Bon de bienvenue (parrainage)',
   parrainage_parrain: 'Bon parrain',

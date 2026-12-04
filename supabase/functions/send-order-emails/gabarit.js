@@ -94,7 +94,7 @@ function tableauProduits(c) {
     <tr><td colspan="3" style="height:8px;"></td></tr>
     ${ligne('Sous-total', euros(sousTotal))}
     ${Number(c.remise_code) > 0 ? ligne(`Code promo ${esc(c.code_promo)}`, `−${euros(c.remise_code)}`, `color:${C.forest};`) : ''}
-    ${Number(c.remise_bon) > 0 ? ligne("Bon d'achat", `−${euros(c.remise_bon)}`, `color:${C.forest};`) : ''}
+    ${Number(c.remise_bon) > 0 ? ligne(String((Array.isArray(c.bons_achat) ? c.bons_achat[0]?.motif : c.motif_bon) || '').startsWith('parrainage') ? 'Parrainage' : "Bon d'achat", `−${euros(c.remise_bon)}`, `color:${C.forest};`) : ''}
     ${Number(c.frais_livraison) > 0 ? ligne('Frais de livraison', euros(c.frais_livraison)) : ''}
     ${c.privilege ? ligne('Livraison offerte (client Privilège)', euros(0), `color:${C.forest};`) : ''}
     ${c.livraison_offerte_code ? ligne(`Livraison offerte (code ${esc(c.code_promo)})`, euros(0), `color:${C.forest};`) : ''}
