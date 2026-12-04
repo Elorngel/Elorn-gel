@@ -6,7 +6,8 @@
   "scripts": {
     "render": "node render.mjs",
     "render:concours": "node render.mjs concours-black-week-facebook.mp4 --page concours-black-week.html --param v=facebook && node render.mjs concours-black-week-instagram.mp4 --page concours-black-week.html --param v=instagram",
-    "render:commander": "node render.mjs commander-petits-formats.mp4 --page commander-petits-formats.html"
+    "render:commander": "node render.mjs commander-petits-formats.mp4 --page commander-petits-formats.html",
+    "render:fetes": "node render.mjs menu-des-fetes.mp4 --page menu-des-fetes.html --crf 22"
   },
   "devDependencies": {
     "@fontsource/bebas-neue": "^5.3.0",

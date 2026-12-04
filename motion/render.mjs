@@ -1,6 +1,7 @@
 // Rendu d'une animation HTML en vidéo MP4 9:16 (1080 × 1920, 30 images/s).
 // Usage, depuis le dossier motion/ :  npm run render  (ou npm run render:concours)
-// Options : node render.mjs [sortie.mp4] [--page fichier.html] [--param v=instagram]
+// Options : node render.mjs [sortie.mp4] [--page fichier.html] [--param v=instagram] [--crf 21]
+// (--crf : compression, 17 par défaut ; plus le nombre est grand, plus le fichier est léger)
 // Chrome (déjà installé sur la machine) photographie chaque image de
 // l'animation, puis ffmpeg les assemble en H.264 compatible Instagram/TikTok.
 // Le flou de mouvement est calculé dans la page (voir CONFIG.shutter).
@@ -22,6 +23,7 @@ const option = (nom) => {
 }
 const PAGE = option('--page') || 'index.html'
 const PARAM = option('--param')
+const CRF = option('--crf') || '17'
 const OUT = path.join(here, args[0] || 'bontin-motion-9x16.mp4')
 
 const CHROME_CANDIDATES = [
@@ -54,7 +56,7 @@ const ffmpeg = spawn(ffmpegPath, [
   '-y', '-loglevel', 'error',
   '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
   '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', CRF,
   '-profile:v', 'high', '-level:v', '4.2',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
   '-movflags', '+faststart',

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bontin — réel menu des fêtes</title>
+<!--
+  Réel 9:16 (1080 × 1920), 18 secondes : « Le menu des fêtes est en ligne », pour donner envie de visiter
+  la rubrique « Les fêtes » de bontin.fr. Charte des fêtes du site (bannière HeroFetes, kit docs/fetes-decembre) :
+  vert forêt, arcs et étoiles dorés, carte à coins coupés avec filet or, bleu nuit pour les bûches.
+  Pas de vin à l'image (la loi Évin imposerait une mention sanitaire).
+  · Aperçu : ouvrir ce fichier dans Chrome → l'animation tourne en boucle.
+    (ajouter ?t=7.5 à la fin de l'adresse pour figer l'image à 7,5 s)
+  · Vidéo MP4 : dans le Terminal, depuis le dossier motion/ → npm run render:fetes
+-->
+<style>
+  @font-face { font-family: 'Bebas Neue'; font-weight: 400; src: url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 500; src: url(assets/fonts/public-sans-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 600; src: url(assets/fonts/public-sans-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 700; src: url(assets/fonts/public-sans-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Roboto Condensed'; font-weight: 600; src: url(assets/fonts/roboto-condensed-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Roboto Condensed'; font-weight: 700; src: url(assets/fonts/roboto-condensed-latin-700-normal.woff2) format('woff2'); }
+
+  /* Charte « Le menu des fêtes » (src/lib/fetes.js, docs/fetes-decembre/source/visuels.mjs) */
+  :root {
+    --forest: #23422b;
+    --nuit: #0c2d57;
+    --or: #d9b86a;
+    --paper: #fbfaf6;
+    --rust: #a34428;
+    --ink: #1b231a;
+    --gris: #4c5248;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0b140d; overflow: hidden; }
+
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--forest); color: var(--paper);
+    font-family: 'Public Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.render #stage { left: 0; top: 0; transform: none !important; }
+
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--forest); }
+  .scene.nuit { background: var(--nuit); }
+  /* Motif d'arcs dorés de la bannière des fêtes */
+  .arcs {
+    position: absolute; inset: 0; opacity: .2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23d9b86a' stroke-width='1'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40'/%3E%3Cpath d='M10 40 A30 30 0 0 1 70 40'/%3E%3Cpath d='M20 40 A20 20 0 0 1 60 40'/%3E%3Cpath d='M30 40 A10 10 0 0 1 50 40'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 40px;
+  }
+  .abs { position: absolute; }
+  .center { left: 0; width: 1080px; display: flex; justify-content: center; text-align: center; }
+  .shade { position: absolute; inset: 0; background: #0b140d; opacity: 0; z-index: 50; }
+  /* Bande dorée qui précède chaque écran quand il monte */
+  .lead { position: absolute; left: 0; top: -90px; width: 100%; height: 90px; background: var(--or); }
+
+  .display {
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+    line-height: .86; text-transform: uppercase; white-space: nowrap;
+  }
+  .tag {
+    font-family: 'Roboto Condensed', sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3em; white-space: nowrap;
+  }
+  /* Masque pour faire monter le texte ligne par ligne (marge haute pour les accents) */
+  .mask { display: block; overflow: hidden; padding: .16em 0 .04em; margin: -.16em 0 -.04em; }
+  .mask > .in { display: block; }
+
+  .logo-blanc { filter: brightness(0) invert(1); height: 74px; }
+  /* Étoiles dorées qui tombent (comme sur le site pendant les fêtes), derrière les cartes et les photos */
+  .fond-etoiles { position: absolute; inset: 0; overflow: hidden; }
+  .etoile { position: absolute; left: 0; top: 0; }
+
+  /* Carte du menu : coins coupés + filet or (comme la bannière du site) */
+  .carte { background: var(--paper); color: var(--ink); text-align: center;
+    clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 30px, 100% calc(100% - 30px), calc(100% - 30px) 100%, 30px 100%, 0 calc(100% - 30px), 0 30px); }
+  .carte::before { content: ''; position: absolute; inset: 16px; border: 2px solid var(--or);
+    clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px); }
+  .filet { display: flex; align-items: center; justify-content: center; gap: 22px; color: var(--or); font-size: 34px; }
+  .filet i { display: block; width: 150px; height: 2px; background: var(--or); }
+
+  .stamp { background: var(--rust); color: var(--paper); white-space: nowrap;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+
+  /* Tuiles photo (bord doré, nom sur dégradé) */
+  .tuile { overflow: hidden; border: 5px solid var(--or); background: #13261a; }
+  .tuile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tuile::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
+    background: linear-gradient(180deg, rgba(19, 38, 25, 0) 0%, rgba(19, 38, 25, .55) 55%, rgba(19, 38, 25, .9) 100%); }
+  .nuit .tuile::after { background: linear-gradient(180deg, rgba(12, 45, 87, 0) 0%, rgba(12, 45, 87, .55) 55%, rgba(12, 45, 87, .9) 100%); }
+  .tuile .nom { position: absolute; left: 26px; right: 20px; bottom: 20px; z-index: 2; color: var(--paper); }
+  .tuile.grande .nom { font-family: 'Bebas Neue'; font-size: 58px; line-height: .95; }
+  .tuile.petite { border-width: 4px; }
+  .tuile.petite .nom { left: 18px; bottom: 14px; font-family: 'Roboto Condensed'; font-weight: 700; font-size: 27px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.15; }
+
+  /* Mur de photos final */
+  .mur { display: grid; grid-template-columns: repeat(6, 260px); gap: 14px; }
+  .mur div { width: 260px; height: 260px; overflow: hidden; border: 3px solid rgba(217, 184, 106, .7); }
+  .mur img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .cta-btn {
+    display: flex; align-items: center; gap: 22px; height: 108px; padding: 0 46px; background: var(--rust); color: var(--paper);
+    font-family: 'Roboto Condensed'; font-weight: 700; font-size: 40px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .cta-btn svg { width: 46px; height: 46px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ 1. ACCROCHE + CARTE « LE MENU DES FÊTES » ============ -->
+  <section class="scene" id="s1">
+    <div class="arcs"></div>
+    <div class="fond-etoiles"></div>
+    <div class="shade"></div>
+    <div class="abs center" style="top:128px"><img class="logo-blanc" id="s1-logo" src="assets/img/logo.png" alt=""></div>
+    <div class="abs center tag" id="s1-tag" style="top:250px; font-size:32px; color:var(--or)">
+      <span style="display:block">✦ Édition limitée · Fêtes 2026 ✦</span>
+    </div>
+    <div class="abs" id="s1-cadre" style="left:90px; top:350px; width:900px; height:900px; overflow:hidden; border:6px solid var(--or); background:#13261a">
+      <div id="s1-vues"></div>
+      <div class="abs" id="s1-flash" style="inset:0; background:#fff; opacity:0"></div>
+    </div>
+    <div class="abs center display" id="s1-servi" style="top:1296px; font-size:150px; color:var(--paper)">
+      <span class="mask"><span class="in">Noël est servi.</span></span>
+    </div>
+
+    <div class="abs carte" id="s1-carte" style="left:90px; top:470px; width:900px; height:790px">
+      <svg class="abs" viewBox="0 0 20 20" style="left:428px; top:44px; width:44px; height:44px"><path fill="#d9b86a" d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></svg>
+      <div class="abs center tag" style="left:0; width:900px; top:128px; font-size:30px; color:var(--rust)">
+        <span class="mask"><span class="in">Décembre chez Bontin</span></span>
+      </div>
+      <div class="abs center display" id="s1-titre" style="left:0; width:900px; top:180px; font-size:206px; color:var(--forest); flex-direction:column; align-items:center">
+        <span class="mask"><span class="in">Le menu</span></span>
+        <span class="mask"><span class="in">des fêtes</span></span>
+      </div>
+      <div class="abs filet" id="s1-filet" style="left:0; width:900px; top:556px"><i></i>✦<i></i></div>
+      <div class="abs center" style="left:0; width:900px; top:622px; font-family:'Public Sans'; font-weight:600; font-size:36px; line-height:1.35; color:var(--gris)">
+        <span class="mask"><span class="in">Plus de 60 produits,<br>de l'apéritif au dessert.</span></span>
+      </div>
+    </div>
+    <div class="abs stamp display" id="s1-ligne" style="left:600px; top:388px; font-size:96px; padding:24px 60px 12px">Est en ligne&nbsp;!</div>
+  </section>
+
+  <!-- ============ 2. LE MENU EN 4 TEMPS (un écran par plat) ============ -->
+  <div id="plats"></div>
+
+  <!-- ============ 3. TOUT EST SUR BONTIN.FR ============ -->
+  <section class="scene" id="s4">
+    <div class="lead"></div>
+    <div class="abs" id="s4-mur-boite" style="left:-310px; top:-330px; width:1700px; height:2800px">
+      <div class="mur" id="s4-mur"></div>
+    </div>
+    <div class="abs" style="inset:0; background:linear-gradient(180deg, rgba(35,66,43,.5) 0%, rgba(35,66,43,.78) 30%, rgba(35,66,43,.82) 62%, rgba(35,66,43,.5) 100%)"></div>
+    <div class="arcs"></div>
+    <div class="fond-etoiles"></div>
+    <div class="abs center" style="top:150px"><img class="logo-blanc" id="s4-logo" src="assets/img/logo.png" alt=""></div>
+
+    <div class="abs carte" id="s4-carte" style="left:90px; top:470px; width:900px; height:800px">
+      <svg class="abs" viewBox="0 0 20 20" style="left:428px; top:44px; width:44px; height:44px"><path fill="#d9b86a" d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></svg>
+      <div class="abs center tag" style="left:0; width:900px; top:128px; font-size:28px; letter-spacing:.22em; color:var(--rust)">
+        <span class="mask"><span class="in">Apéritif · entrée · plat · dessert</span></span>
+      </div>
+      <div class="abs center display" id="s4-titre" style="left:0; width:900px; top:178px; font-size:186px; color:var(--forest); flex-direction:column; align-items:center">
+        <span class="mask"><span class="in">Tout est sur</span></span>
+        <span class="mask"><span class="in">bontin.fr</span></span>
+      </div>
+      <div class="abs filet" style="left:0; width:900px; top:520px"><i></i>✦<i></i></div>
+      <div class="abs center" style="left:0; width:900px; top:584px">
+        <div class="cta-btn" id="s4-btn">
+          <span>Découvrir le menu des fêtes</span>
+          <svg viewBox="0 0 24 24" id="s4-fleche"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </div>
+      </div>
+      <div class="abs center" id="s4-rubrique" style="left:0; width:900px; top:712px; font-family:'Public Sans'; font-weight:600; font-size:27px; color:var(--gris)">
+        Rubrique « Les fêtes » · livraison ou retrait à Plouédern
+      </div>
+    </div>
+    <div class="abs center tag" id="s4-dates" style="top:1330px; font-size:29px; letter-spacing:.16em; color:var(--or)">
+      Livraison jusqu'au 23/12 · retrait jusqu'au 24/12 midi
+    </div>
+  </section>
+
+</div>
+
+<svg id="fx" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// Réglages
+// ---------------------------------------------------------------------------
+const CONFIG = {
+  duration: 18,     // secondes
+  fps: 30,          // images par seconde de la vidéo
+  shutter: 0.5,     // flou de mouvement (0 = aucun, 0.5 = obturateur à 180°)
+}
+
+const ETOILE = 'M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z'
+const img = (nom) => `assets/img/fetes/${nom}.jpg`
+
+// Rafale d'ouverture (une photo toutes les 0,2 s)
+const RAFALE = ['buche-tonka', 'canapes', 'pintade', 'cassolette', 'buche-frambissima', 'mini-quiches', 'magrets', 'chocolats']
+
+// Le menu en 4 temps : phrases dorées de la bannière du site (onglet Fêtes de l'admin)
+const PLATS = [
+  { tag: "L'apéritif", titre: ['Pour', 'trinquer'],
+    grande: ['canapes', '32 canapés signature', '50% 50%'],
+    petites: [['mini-feuilletes', '16 mini feuilletés', '50% 50%'], ['pain-surprise', 'Pain surprise', '50% 40%']] },
+  { tag: "L'entrée", titre: ['Une entrée', 'qui brille'],
+    grande: ['cassolette', 'Cassolettes Saint-Jacques au champagne', '50% 55%'],
+    petites: [['coquilles', 'Coquilles Saint-Jacques', '49% 61%'], ['langoustines', 'Langoustines', '50% 55%']] },
+  { tag: 'Le plat', titre: ['Le plat', 'du réveillon'],
+    grande: ['pintade', 'Pintade farcie aux cèpes', '50% 55%'],
+    petites: [['magrets', 'Rôti de 2 magrets', '50% 50%'], ['porcelet', 'Épaule de porcelet farcie', '50% 50%']] },
+  { tag: 'Le dessert', titre: ['Pour finir', 'en douceur'], nuit: true,
+    grande: ['buche-profiteroles', 'Bûche profiteroles', '50% 52%'],
+    petites: [['buche-frambissima', 'Bûche Frambissima', '50% 52%'], ['buche-breizh', 'Bûche Breizh', '50% 52%']],
+    tampon: '8 bûches · dès 11,90 €' },
+]
+
+// Mur final : toutes les photos de fêtes (sans les vins)
+const MUR_PHOTOS = ['buche-breizh', 'canapes', 'langoustines', 'pintade', 'macarons', 'cassolette', 'buche-rocher', 'mini-quiches',
+  'chapon', 'buche-citron', 'briochettes', 'magrets', 'petits-fours', 'coquilles', 'buche-frambissima', 'krep-n-roll',
+  'porcelet', 'chocolats', 'buche-profiteroles', 'crevettes', 'dinde', 'mini-feuilletes', 'buche-tonka', 'cailles',
+  'pain-surprise', 'buchettes', 'noix-st-brieuc', 'duchesses', 'buche-caramel', 'truite', 'croustillant', 'gambas',
+  'sarladaise', 'buche-cafe', 'gratins']
+const MUR = Array.from({ length: 60 }, (_, i) => MUR_PHOTOS[(i * 7) % MUR_PHOTOS.length])
+
+const params = new URLSearchParams(location.search)
+const RENDER = params.has('render')
+if (RENDER) document.body.classList.add('render')
+
+const $ = (s, root = document) => root.querySelector(s)
+const $$ = (s, root = document) => [...root.querySelectorAll(s)]
+
+gsap.config({ force3D: false })
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+
+// Fonctions rappelées après chaque image (étoiles…)
+const afterRender = []
+const sync = () => afterRender.forEach((f) => f())
+
+// --- Petits outils d'animation -------------------------------------------
+const rise = (targets, at, { d = 0.75, stagger = 0.08, ease = 'expo.out' } = {}) =>
+  tl.fromTo(targets, { yPercent: 140 }, { yPercent: 0, duration: d, stagger, ease }, at)
+const sortir = (targets, at, { d = 0.4, stagger = 0.05 } = {}) =>
+  tl.to(targets, { yPercent: -140, duration: d, stagger, ease: 'power3.in' }, at)
+const wipe = (targets, at, { d = 0.5, ease = 'expo.out', stagger = 0 } = {}) =>
+  tl.fromTo(targets, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: d, ease, stagger }, at)
+
+// Passage vertical : le suivant monte, le précédent s'efface
+function monter(from, to, at, d = 0.5) {
+  tl.set(to, { visibility: 'visible' }, at)
+  tl.fromTo(to, { y: 1920 + 90 }, { y: 0, duration: d, ease: 'power4.inOut' }, at)
+  tl.to(from, { y: -380, duration: d, ease: 'power4.inOut' }, at)
+  const shade = $('.shade', from)
+  if (shade) tl.to(shade, { opacity: 0.6, duration: d, ease: 'power2.in' }, at)
+  tl.set(from, { visibility: 'hidden' }, at + d)
+}
+// Passage horizontal entre deux plats du menu
+function glisser(from, to, at, d = 0.55) {
+  tl.set(to, { visibility: 'visible', y: 0 }, at)
+  tl.fromTo(to, { x: 1080 }, { x: 0, duration: d, ease: 'power3.inOut' }, at)
+  tl.to(from, { x: -540, duration: d, ease: 'power3.inOut' }, at)
+  const shade = $('.shade', from)
+  if (shade) tl.to(shade, { opacity: 0.6, duration: d, ease: 'power2.in' }, at)
+  tl.set(from, { visibility: 'hidden' }, at + d)
+}
+
+// Flou de mouvement (vidéo seulement), proportionnel au déplacement depuis l'image précédente
+const blurred = []
+function trackBlur(measureEl, filterEl = measureEl) {
+  const ns = 'http://www.w3.org/2000/svg'
+  const id = 'mb' + blurred.length
+  const filter = document.createElementNS(ns, 'filter')
+  filter.setAttribute('id', id)
+  filter.setAttribute('x', '-20%')
+  filter.setAttribute('width', '140%')
+  filter.setAttribute('y', '-40%')
+  filter.setAttribute('height', '180%')
+  filter.setAttribute('color-interpolation-filters', 'sRGB')
+  const gauss = document.createElementNS(ns, 'feGaussianBlur')
+  gauss.setAttribute('stdDeviation', '0 0')
+  filter.appendChild(gauss)
+  $('#fx').appendChild(filter)
+  blurred.push({ measureEl, filterEl, id, gauss, last: null })
+}
+function applyBlur(sequential) {
+  blurred.forEach((b) => {
+    const x = gsap.getProperty(b.measureEl, 'x')
+    const y = gsap.getProperty(b.measureEl, 'y')
+    const dx = sequential && b.last ? Math.abs(x - b.last.x) : 0
+    const dy = sequential && b.last ? Math.abs(y - b.last.y) : 0
+    b.last = { x, y }
+    const sx = Math.min(140, dx * CONFIG.shutter * 0.3)
+    const sy = Math.min(140, dy * CONFIG.shutter * 0.3)
+    if (sx < 0.6 && sy < 0.6) {
+      b.filterEl.style.filter = ''
+    } else {
+      b.gauss.setAttribute('stdDeviation', `${sx.toFixed(2)} ${sy.toFixed(2)}`)
+      b.filterEl.style.filter = `url(#${b.id})`
+    }
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Éléments générés
+// ---------------------------------------------------------------------------
+function prepare() {
+  $('#s1-vues').innerHTML = RAFALE.map((n) => `<div class="abs" style="inset:0; opacity:0"><img src="${img(n)}" alt="" style="width:100%; height:100%; object-fit:cover; display:block"></div>`).join('')
+
+  $('#plats').innerHTML = PLATS.map((p, i) => `
+    <section class="scene${p.nuit ? ' nuit' : ''}" id="c${i + 1}">
+      <div class="lead"></div>
+      <div class="arcs"></div>
+      <div class="fond-etoiles"></div>
+      <div class="shade"></div>
+      <div class="abs center tag" style="top:196px; font-size:36px; color:var(--or)"><span class="mask"><span class="in">✦ ${p.tag} ✦</span></span></div>
+      <div class="abs center display" style="top:252px; font-size:150px; flex-direction:column; align-items:center">
+        ${p.titre.map((l) => `<span class="mask"><span class="in">${l}</span></span>`).join('')}
+      </div>
+      <div class="abs tuile grande" style="left:72px; top:556px; width:936px; height:560px">
+        <img src="${img(p.grande[0])}" alt="" style="object-position:${p.grande[2]}"><span class="nom">${p.grande[1]}</span>
+      </div>
+      ${p.petites.map(([n, nom, pos], k) => `
+        <div class="abs tuile petite" style="left:${72 + k * 478}px; top:1136px; width:458px; height:290px">
+          <img src="${img(n)}" alt="" style="object-position:${pos}"><span class="nom">${nom}</span>
+        </div>`).join('')}
+      ${p.tampon ? `<div class="abs stamp display tampon" style="left:500px; top:518px; font-size:64px; padding:18px 46px 6px">${p.tampon}</div>` : ''}
+    </section>`).join('')
+
+  $('#s4-mur').innerHTML = MUR.map((n) => `<div><img src="${img(n)}" alt=""></div>`).join('')
+
+  // Étoiles : positions tirées au hasard une fois pour toutes (toujours les mêmes à chaque rendu)
+  const hasard = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x) }
+  const etoiles = Array.from({ length: 24 }, (_, i) => ({
+    x: hasard(i, 1) * 1080, y: hasard(i, 2) * 2020, v: 40 + hasard(i, 3) * 60, t: 12 + hasard(i, 4) * 26,
+    phase: hasard(i, 5), balancement: 8 + hasard(i, 6) * 22, op: 0.35 + hasard(i, 7) * 0.55,
+  }))
+  const couches = $$('.fond-etoiles')
+  couches.forEach((c) => {
+    c.innerHTML = etoiles.map((e) => `<svg class="etoile" viewBox="0 0 20 20" width="${e.t}" height="${e.t}"><path fill="#d9b86a" d="${ETOILE}"/></svg>`).join('')
+  })
+  afterRender.push(() => {
+    const t = tl.time()
+    const styles = etoiles.map((e) => {
+      const y = ((e.y + e.v * t) % 2020) - 50
+      const x = e.x + Math.sin(t * 0.8 + e.phase * 6.28) * e.balancement
+      const scintille = 0.55 + 0.45 * Math.sin(t * 3 + e.phase * 6.28)
+      return [`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(t * 25 + e.phase * 90).toFixed(1)}deg)`, (e.op * scintille).toFixed(3)]
+    })
+    couches.forEach((c) => {
+      if (c.closest('.scene').style.visibility === 'hidden') return
+      Array.from(c.children).forEach((svg, i) => {
+        svg.style.transform = styles[i][0]
+        svg.style.opacity = styles[i][1]
+      })
+    })
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Construction de la timeline
+// ---------------------------------------------------------------------------
+function build() {
+  const plats = PLATS.map((_, i) => $('#c' + (i + 1)))
+  const S = [$('#s1'), ...plats, $('#s4')]
+  gsap.set(S.slice(1), { y: 1920 + 90, visibility: 'hidden' })
+  S.forEach((s, i) => gsap.set(s, { zIndex: i + 1 }))
+
+  // Moments de bascule : la carte → l'apéritif (vertical), puis plat par plat (horizontal), puis la fin
+  const T = [4.35, 6.6, 8.85, 11.1, 13.35]
+  monter(S[0], S[1], T[0])
+  glisser(S[1], S[2], T[1])
+  glisser(S[2], S[3], T[2])
+  glisser(S[3], S[4], T[3])
+  monter(S[4], S[5], T[4])
+
+  // ===== 1. Rafale de photos, puis la carte « Le menu des fêtes » =========
+  tl.fromTo('#s1-logo', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7 }, 0)
+  wipe('#s1-tag', 0.05, { d: 0.6 })
+  tl.fromTo('#s1-cadre', { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5 }, 0)
+  $$('#s1-vues > div').forEach((v, i) => {
+    const at = 0.05 + i * 0.21
+    tl.set(v, { opacity: 1 }, at)
+    tl.fromTo($('img', v), { scale: 1.22 }, { scale: 1.05, duration: 0.6, ease: 'power2.out' }, at)
+    if (i > 0) tl.fromTo('#s1-flash', { opacity: 0.38 }, { opacity: 0, duration: 0.14, ease: 'power1.out', immediateRender: false }, at)
+  })
+  rise('#s1-servi .in', 0.35, { d: 0.8 })
+  // La carte arrive par-dessus la rafale
+  tl.to('#s1-cadre', { scale: 0.9, opacity: 0.25, duration: 0.6, ease: 'power3.out' }, 1.85)
+  sortir('#s1-servi .in', 1.8)
+  tl.fromTo('#s1-carte', { scale: 0.55, rotation: -8, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.75, ease: 'back.out(1.5)' }, 1.9)
+  rise('#s1-carte .in', 2.1, { d: 0.75, stagger: 0.07 })
+  tl.fromTo('#s1-filet', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, 2.35)
+  tl.fromTo('#s1-ligne', { scale: 2.3, rotation: -26, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.42, ease: 'back.out(2)' }, 2.8)
+  tl.to('#s1-carte', { keyframes: { x: [0, -12, 8, -3, 0] }, duration: 0.26, ease: 'none' }, 2.88)
+
+  // ===== 2. Le menu en 4 temps ===========================================
+  plats.forEach((c, i) => {
+    const tc = T[i]
+    wipe($$('.tag .in', c), tc + 0.25, { d: 0.6 })
+    rise($$('.display .in', c), tc + 0.2, { d: 0.8, stagger: 0.09 })
+    const grande = $('.tuile.grande', c)
+    tl.fromTo(grande, { y: 300, rotation: 3, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.85 }, tc + 0.28)
+    tl.fromTo($('img', grande), { scale: 1.2 }, { scale: 1.03, duration: 2.6, ease: 'power1.out' }, tc + 0.28)
+    $$('.tuile.petite', c).forEach((p, k) => {
+      tl.fromTo(p, { y: 220, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, tc + 0.5 + k * 0.12)
+      tl.fromTo($('img', p), { scale: 1.2 }, { scale: 1.03, duration: 2.4, ease: 'power1.out' }, tc + 0.5 + k * 0.12)
+      trackBlur(p)
+    })
+    tl.fromTo($$('.tuile .nom', c), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 }, tc + 0.75)
+    const tampon = $('.tampon', c)
+    if (tampon) {
+      tl.fromTo(tampon, { scale: 2.3, rotation: 24, opacity: 0 }, { scale: 1, rotation: 6, opacity: 1, duration: 0.42, ease: 'back.out(2)' }, tc + 1.0)
+      tl.to(grande, { keyframes: { x: [0, -12, 8, -3, 0] }, duration: 0.26, ease: 'none' }, tc + 1.08)
+    }
+    trackBlur(grande)
+  })
+
+  // ===== 3. Tout est sur bontin.fr =======================================
+  const t4 = T[4]
+  tl.fromTo('#s4-mur-boite', { scale: 1.9 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, t4 + 0.05)
+  tl.fromTo('#s4-mur', { y: 0 }, { y: -160, duration: 18 - t4, ease: 'none' }, t4)
+  gsap.set('#s4-mur-boite', { rotation: -8 })
+  tl.fromTo('#s4-logo', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7 }, t4 + 0.3)
+  tl.fromTo('#s4-carte', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: 'back.out(1.5)' }, t4 + 0.45)
+  rise('#s4-carte .in', t4 + 0.65, { d: 0.75, stagger: 0.07 })
+  wipe('#s4-btn', t4 + 1.0, { d: 0.55 })
+  tl.fromTo('#s4-fleche', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, t4 + 1.25)
+  tl.fromTo(['#s4-rubrique', '#s4-dates'], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, t4 + 1.2)
+  tl.to('#s4-btn', { keyframes: { scale: [1, 0.95, 1] }, duration: 0.42, ease: 'power2.out' }, t4 + 2.5)
+  tl.to('#s4-fleche', { keyframes: { x: [0, 14, 0] }, duration: 0.6, ease: 'sine.inOut', repeat: 2 }, t4 + 2.95)
+
+  // Éléments qui reçoivent le flou de mouvement
+  S.forEach((scene) => trackBlur(scene))
+  ;['#s1-carte', '#s4-carte'].forEach((sel) => trackBlur($(sel)))
+
+  // Durée totale exacte
+  tl.set({}, {}, CONFIG.duration)
+}
+
+// ---------------------------------------------------------------------------
+// Démarrage
+// ---------------------------------------------------------------------------
+function layout() {
+  if (RENDER) return
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920)
+  gsap.set('#stage', { xPercent: -50, yPercent: -50, scale: s })
+}
+
+async function start() {
+  prepare()
+  const faces = [
+    '400 100px "Bebas Neue"',
+    '500 40px "Public Sans"', '600 40px "Public Sans"', '700 40px "Public Sans"',
+    '600 40px "Roboto Condensed"', '700 40px "Roboto Condensed"',
+  ]
+  await Promise.all(faces.map((f) => document.fonts.load(f, 'AÉé€°✦')))
+  await document.fonts.ready
+  await Promise.all($$('img').map((i) => i.decode().catch(() => {})))
+
+  build()
+
+  let lastT = null
+  window.__seek = (t) => {
+    tl.seek(t, false)
+    sync()
+    if (RENDER) applyBlur(lastT !== null && Math.abs(t - lastT - 1 / CONFIG.fps) < 1e-6)
+    lastT = t
+  }
+  window.__duration = CONFIG.duration
+  window.__fps = CONFIG.fps
+  window.__ready = true
+
+  if (RENDER) { window.__seek(0); return }
+  layout()
+  addEventListener('resize', layout)
+  if (params.has('t')) {
+    window.__seek(parseFloat(params.get('t')))
+  } else {
+    tl.eventCallback('onUpdate', sync)
+    tl.repeat(-1).play(0)
+  }
+}
+start()
+</script>
+</body>
+</html>
