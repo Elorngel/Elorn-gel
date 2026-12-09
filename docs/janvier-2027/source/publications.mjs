@@ -7,14 +7,14 @@
 export const LIEN_IG = '👉 Lien dans la bio'
 const TAGS_BASE = '#Bontin #Plouédern #Landerneau #Finistère #Bretagne #commercelocal #surgelés'
 
-// Les 6 promos du flyer (prix du flyer). id = 8 premiers caractères de l'id Supabase (photo lue sur le site).
+// Les 5 promos du flyer (les bâtonnets glacés du flyer ne sont finalement PAS en promo : plusieurs parfums à des prix
+// différents, décision de Romuald du 09/12/2026) (prix du flyer). id = 8 premiers caractères de l'id Supabase (photo lue sur le site).
 export const PROMOS = {
   steaks: { ids: ['599f5519'], nom: '12 steaks hachés façon bouchère', detail: '15 % MG · 12 × 125 g', prix: '28,49 €', avant: '29,99 €', eco: '1,50 €' },
-  lot: { ids: ['30680044', 'ce891ba6'], nom: '4 paniers poulet + 4 feuilletés Saint-Jacques', court: 'Paniers + feuilletés', detail: 'Le lot · 8 × 110 g', prix: '15,99 €', avant: '17,48 €', eco: '1,49 €' },
-  merlu: { ids: ['c4b1d987'], nom: 'Cœur de filet de merlu blanc', court: 'Filet de merlu', detail: '1 kg · sans arêtes', prix: '14,69 €', avant: '15,69 €', eco: '1,00 €' },
+  lot: { ids: ['30680044', 'ce891ba6'], nom: 'Lot 4 paniers poulet poireaux + 4 feuilletés Saint-Jacques', affiche: 'Lot 4 paniers poulet poireaux + 4 feuilletés St&nbsp;Jacques', detail: 'Le lot · 8 × 110 g', prix: '15,99 €', avant: '17,48 €', eco: '1,49 €' },
+  merlu: { ids: ['c4b1d987'], nom: 'Cœur de filet de merlu blanc', affiche: 'Cœur de filet de merlu', detail: '1 kg · sans arêtes', prix: '14,69 €', avant: '15,69 €', eco: '1,00 €' },
   jambon: { ids: ['2a6954be'], nom: 'Jambon grill', detail: '6 tranches de 150 g', prix: '8,89 €', avant: '13,39 €', eco: '4,50 €' },
   aiguillettes: { ids: ['5d94d212'], nom: 'Aiguillettes de poulet', detail: '1,5 kg · 28 à 30 pièces', prix: '19,49 €', avant: '20,99 €', eco: '1,50 €' },
-  batonnets: { ids: ['b104414a'], nom: '4 bâtonnets glacés', detail: 'Amandes, caramel, chocolat…', prix: '3,09 €', avant: '3,55 €', eco: '0,46 €' },
 }
 
 export const PUBLICATIONS = [
@@ -27,11 +27,10 @@ Le dépôt de Plouédern rouvre ce lundi 4 janvier : livraisons et drive reprenn
 
 Et pour bien commencer l'année, voici nos promos de janvier, valables tout le mois :
 🥩 12 steaks hachés façon bouchère 15 % MG : 28,49 € au lieu de 29,99 €
-🥐 Lot 4 paniers poulet + 4 feuilletés Saint-Jacques : 15,99 € au lieu de 17,48 €
+🥐 Lot 4 paniers poulet poireaux + 4 feuilletés Saint-Jacques : 15,99 € au lieu de 17,48 €
 🐟 Cœur de filet de merlu, 1 kg : 14,69 € au lieu de 15,69 €
 🍖 Jambon grill, 6 tranches : 8,89 € au lieu de 13,39 €
 🍗 Aiguillettes de poulet, 1,5 kg : 19,49 € au lieu de 20,99 €
-🍦 4 bâtonnets glacés : 3,09 € au lieu de 3,55 €
 
 Du 1er au 31 janvier, dans la limite des stocks. À commander sur notre site, en livraison ou en drive au dépôt de Plouédern.
 

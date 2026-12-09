@@ -92,6 +92,9 @@ Audit du 28/10/2026 : admin et roue chargés à la demande (`lazy` dans App.jsx)
 Content-Security-Policy dans `public/.htaccess` (testée avec Apache, à compléter si on ajoute un service externe).
 Test de non-régression des commandes : `scripts/test-commandes.mjs` (vérifications sur la vraie base, nettoie
 ses données ; lancer avec la clé service_role en variable d'environnement, voir l'en-tête du fichier).
+**Prix à venir** (09/12/2026, `supabase-prix-programmes.sql`) : onglet admin « Prix à venir » (`PrixProgrammesPanel.jsx`) pour programmer un
+nouveau prix (fiche produit et/ou conditionnement) à une date ; table `prix_programmes`, fonction `appliquer_prix_programmes()` lancée
+par pg_cron toutes les heures à h05 (heure de Paris pour la date) ; ancien prix gardé ; liste collée « code article ; prix ».
 **« Retrait » devient « Drive »** (09/12/2026, décision de Romuald) : seuls les TEXTES affichés changent (site, admin, emails,
 CGV, SEO, kit de janvier) ; la valeur interne reste `mode = 'retrait'` (commandes, codes, calendrier, `dispo_retrait`…).
 Textes réglés dans l'admin à changer à la main (hero, fêtes, Black Friday). **Mode Retrait par défaut** (26/10/2026) : le site s'ouvre en Retrait (bouton en premier), le choix Livraison est

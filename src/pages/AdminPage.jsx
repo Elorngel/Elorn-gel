@@ -16,6 +16,7 @@ import CalendarPanel from '../components/CalendarPanel'
 import TourneesPanel from '../components/TourneesPanel'
 import FetesPanel from '../components/FetesPanel'
 import BlackPanel from '../components/BlackPanel'
+import PrixProgrammesPanel from '../components/PrixProgrammesPanel'
 import OffresPanel from '../components/OffresPanel'
 import ClientsPanel from '../components/ClientsPanel'
 import NewProductModal from '../components/NewProductModal'
@@ -845,6 +846,12 @@ export default function AdminPage() {
             Tournées
           </button>
           <button
+            onClick={() => setTab('prix')}
+            className={`px-4 py-2 border-l border-ink/40 ${tab === 'prix' ? 'bg-ink text-paper' : 'text-ink'}`}
+          >
+            Prix à venir
+          </button>
+          <button
             onClick={() => setTab('offres')}
             className={`px-4 py-2 border-l border-ink/40 ${tab === 'offres' ? 'bg-ink text-paper' : 'text-ink'}`}
           >
@@ -876,7 +883,8 @@ export default function AdminPage() {
           <SuppliersPanel />
         ) : tab === 'zone' ? (
           <DeliveryZonePanel />
-        ) : tab === 'offres' ? (
+        ) : tab === 'prix' ? (
+          <PrixProgrammesPanel products={products} refetch={refetch} />        ) : tab === 'offres' ? (
           <OffresPanel />
         ) : tab === 'calendrier' ? (
           <CalendarPanel />
