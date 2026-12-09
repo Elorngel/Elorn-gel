@@ -13,7 +13,7 @@ export const OR = '#d9b86a'
 export const FETES_DEFAUT = {
   sur: 'Édition limitée · Fêtes 2026',
   titre: 'Le menu des fêtes',
-  texte: "Une sélection de fin d'année, prête à cuire ou à déguster. Livrée chez vous ou à retirer au dépôt de Plouédern.",
+  texte: "Une sélection de fin d'année, prête à cuire ou à déguster. Livrée chez vous ou à récupérer au drive de Plouédern.",
   bouton: 'Composer mon menu',
   lien: '/fetes',
   // Période d'affichage (case cochée + dates) : du lendemain de la Black Week au lendemain du jour de l'an.
@@ -38,8 +38,8 @@ export const FETES_DEFAUT = {
   dates: [
     { date: '2026-12-15', titre: 'Commandez tôt', texte: 'Les créneaux de la semaine de Noël sont les plus demandés.' },
     { date: '2026-12-23', titre: 'Dernières livraisons', texte: 'Pour Noël, partout dans notre zone.' },
-    { date: '2026-12-24', titre: 'Dernier retrait', texte: "Au dépôt jusqu'à midi." },
-    { date: '2026-12-31', titre: 'Réveillon', texte: "Retrait au dépôt jusqu'à midi." },
+    { date: '2026-12-24', titre: 'Dernier drive', texte: "Au dépôt jusqu'à midi." },
+    { date: '2026-12-31', titre: 'Réveillon', texte: "Drive au dépôt jusqu'à midi." },
   ],
 }
 

@@ -128,7 +128,7 @@ function CodesPromo() {
     <Cadre titre="Codes promo">
       <p className="font-body text-xs text-muted mb-3">
         Le client tape le code dans son panier. La remise (en %, en euros, ou la livraison offerte) s'applique sur les produits (après promos,
-        déstockage et remise retrait ; pas sur les frais de livraison), dès le minimum de commande s'il y en a un.
+        déstockage et remise drive ; pas sur les frais de livraison), dès le minimum de commande s'il y en a un.
         Chaque code ne sert qu'une fois par compte client, et ne se cumule pas avec un bon d'achat (le plus avantageux
         pour le client est appliqué).
       </p>
@@ -163,7 +163,7 @@ function CodesPromo() {
                     )}
                     {c.mode && !c.livraison_offerte && (
                       <span className="block text-[10px] text-forest uppercase">
-                        {c.mode === 'retrait' ? 'retrait seulement' : 'livraison seulement'}
+                        {c.mode === 'retrait' ? 'drive seulement' : 'livraison seulement'}
                       </span>
                     )}
                   </td>
@@ -267,8 +267,8 @@ function CodesPromo() {
               onChange={(e) => setNouveau({ ...nouveau, mode: e.target.value })}
               className={champ}
             >
-              <option value="">Retrait et livraison</option>
-              <option value="retrait">Retrait seulement</option>
+              <option value="">Drive et livraison</option>
+              <option value="retrait">Drive seulement</option>
               <option value="livraison">Livraison seulement</option>
             </select>
           </div>
@@ -467,7 +467,7 @@ export default function OffresPanel() {
         <p className="font-body text-xs text-muted mb-3">
           Le filleul saisit le code de son parrain en créant son compte : son bon est créé tout de suite. Le bon du
           parrain est créé automatiquement quand vous passez la première commande du filleul (au moins le minimum,
-          hors livraison) en « Livrée / Retirée ».
+          hors livraison) en « Livrée / Récupérée ».
         </p>
         <ReglagesParrainage />
         <BonsEtParrainages />

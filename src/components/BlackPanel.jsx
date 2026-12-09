@@ -23,7 +23,7 @@ function ChoixModeApercu() {
   return (
     <div className="flex border border-ink w-fit mb-3">
       {[
-        ['retrait', 'Prix retrait'],
+        ['retrait', 'Prix drive'],
         ['livraison', 'Prix livraison'],
       ].map(([m, libelle]) => (
         <button
@@ -288,7 +288,7 @@ export default function BlackPanel() {
 
       <Cadre titre="Aperçu">
         <p className="font-body text-xs text-muted mb-3">
-          Ce que verront les clients en haut de la page d'accueil, avec les prix retrait ou livraison (boutons ci-dessous). Les lignes signalées en rouge n'ont pas de promo en cours et ne seront pas montrées aux clients.
+          Ce que verront les clients en haut de la page d'accueil, avec les prix drive ou livraison (boutons ci-dessous). Les lignes signalées en rouge n'ont pas de promo en cours et ne seront pas montrées aux clients.
         </p>
         <PriceModeProvider>
           <ChoixModeApercu />

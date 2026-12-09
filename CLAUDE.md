@@ -92,7 +92,9 @@ Audit du 28/10/2026 : admin et roue chargés à la demande (`lazy` dans App.jsx)
 Content-Security-Policy dans `public/.htaccess` (testée avec Apache, à compléter si on ajoute un service externe).
 Test de non-régression des commandes : `scripts/test-commandes.mjs` (vérifications sur la vraie base, nettoie
 ses données ; lancer avec la clé service_role en variable d'environnement, voir l'en-tête du fichier).
-**Mode Retrait par défaut** (26/10/2026) : le site s'ouvre en Retrait (bouton en premier), le choix Livraison est
+**« Retrait » devient « Drive »** (09/12/2026, décision de Romuald) : seuls les TEXTES affichés changent (site, admin, emails,
+CGV, SEO, kit de janvier) ; la valeur interne reste `mode = 'retrait'` (commandes, codes, calendrier, `dispo_retrait`…).
+Textes réglés dans l'admin à changer à la main (hero, fêtes, Black Friday). **Mode Retrait par défaut** (26/10/2026) : le site s'ouvre en Retrait (bouton en premier), le choix Livraison est
 retenu sur l'appareil (`PriceModeContext`, clé `bontin-mode`) ; en Retrait, la carte et la fiche produit montrent
 d'office le plus petit conditionnement (le moins cher) disponible au retrait, en Livraison celui coché « par
 défaut » (`getVarianteAffichee` dans `pricing.js`).
@@ -179,6 +181,9 @@ Romuald) + colis à -30 % ; kit Facebook `docs/black-week/` ; programme complet 
 **Kit réseaux sociaux des fêtes** (20/11/2026) : `docs/fetes-decembre/` (guide `kit-fetes.html`, visuels, programme) fabriqué par
 `node docs/fetes-decembre/source/generer.mjs` (calendrier et textes dans `source/publications.mjs`, photos lues chez Supabase,
 rendu Chrome) ; copie nommée par jour dans Bureau › « Bontin Facebook et Instagram » › « Fetes Bontin 2026 » (dossiers rangés là par Romuald le 25/11). Règle : jamais 2 fois le même produit dans le mois.
+**Kit janvier 2027 semaine 1** (09/12/2026) : `docs/janvier-2027/` (guide `kit-janvier.html`, 3 visuels, programme) fabriqué par
+`node docs/janvier-2027/source/generer.mjs` (promos du flyer dans `source/publications.mjs`), copie dans Bureau › « Bontin Facebook et Instagram » ›
+« Janvier Bontin 2027 ». Charte du site hors fêtes (pierre/forêt/brique, pas d'or ni d'étoiles). Prix du flyer ≠ site pour 5 promos sur 6 (voir le guide).
 ATTENTION : l'admin (`/admin`) n'est PAS dans le `PriceModeProvider` du site → tout aperçu admin qui utilise
 `usePriceMode` doit avoir son propre `<PriceModeProvider>` (bug du 14/11/2026 : onglet Black Friday qui plantait).
 **Ordre des rayons et sous-catégories** (17/11/2026) : flèches ▲ ▼ dans l'onglet Catégories (`CategoriesPanel.jsx`,

@@ -13,7 +13,7 @@ import MotDePasseOublie from '../components/MotDePasseOublie'
 import { finPrivilege, privilegeActif } from '../../supabase/functions/_shared/calculCommande.js'
 import ChampMotDePasse from '../components/ChampMotDePasse'
 
-const STATUTS = { nouvelle: 'Reçue', preparee: 'Préparée', livree: 'Livrée / retirée' }
+const STATUTS = { nouvelle: 'Reçue', preparee: 'Préparée', livree: 'Livrée / récupérée' }
 const champ = 'w-full border border-ink/20 p-2 font-body text-sm bg-paper focus:border-forest focus:outline-none'
 const bouton =
   'bg-ink text-paper font-tag text-xs font-semibold uppercase tracking-wide px-4 py-2.5 hover:bg-forest transition-colors disabled:bg-muted'
@@ -143,7 +143,7 @@ function MesCommandes({ userId }) {
               className="w-full flex flex-wrap items-baseline justify-between gap-2 py-3 text-left hover:bg-stone/50"
             >
               <span className="font-body text-sm">
-                <strong>{date}</strong> · {c.mode === 'retrait' ? 'Retrait au dépôt' : 'Livraison'}
+                <strong>{date}</strong> · {c.mode === 'retrait' ? 'Drive au dépôt' : 'Livraison'}
                 <span className="block font-tag text-xs text-muted">
                   {c.creneau_retrait || c.creneau_livraison}
                 </span>

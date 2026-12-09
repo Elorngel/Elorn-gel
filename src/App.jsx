@@ -99,7 +99,7 @@ function Shop({ rayon, sousRayon, searchQuery, promoOnly, destockageOnly, showFu
     title = 'Déstockage'
   } else if (petitsFormatsOnly) {
     visibleProducts = publishedProducts.filter(isExclusiveRetrait)
-    title = 'Petits formats — exclusif retrait'
+    title = 'Petits formats — exclusif drive'
   } else if (searchQuery) {
     visibleProducts = publishedProducts.filter((p) => correspond(p.nom, searchQuery))
     title = `Résultats pour « ${searchQuery} »`
@@ -121,7 +121,7 @@ function Shop({ rayon, sousRayon, searchQuery, promoOnly, destockageOnly, showFu
     activeCategory && !promoOnly ? subcategoriesByCategory[activeCategory] || [] : []
 
   // Ce que Google affiche pour cette page.
-  const lieu = 'livrés autour de Landerneau ou à retirer au dépôt de Plouédern (Finistère)'
+  const lieu = 'livrés autour de Landerneau ou à récupérer au drive de Plouédern (Finistère)'
   useSeo(
     isHomepage
       ? { chemin: '/' }
@@ -139,7 +139,7 @@ function Shop({ rayon, sousRayon, searchQuery, promoOnly, destockageOnly, showFu
           : destockageOnly
             ? { titre: 'Déstockage', description: `Produits surgelés en déstockage à prix réduit, ${lieu}.` }
             : petitsFormatsOnly
-              ? { titre: 'Petits formats', description: 'Petits formats de surgelés, exclusivement en retrait au dépôt de Plouédern.' }
+              ? { titre: 'Petits formats', description: 'Petits formats de surgelés, exclusivement en drive au dépôt de Plouédern.' }
               : showFullCatalog
                 ? { titre: 'Tout le catalogue', description: `Tout le catalogue Bontin : plus de 250 produits surgelés, ${lieu}.` }
                 : activeCategory
@@ -278,7 +278,7 @@ function Shop({ rayon, sousRayon, searchQuery, promoOnly, destockageOnly, showFu
         {!loading && !error && visibleProducts.length === 0 && !isHomepage && (
           <p className="font-body text-sm text-muted">
             {petitsFormatsOnly
-              ? "Aucun format exclusif retrait pour l'instant."
+              ? "Aucun format exclusif drive pour l'instant."
               : fetesOnly
                 ? 'Le menu des fêtes arrive bientôt.'
                 : 'Aucun produit trouvé.'}

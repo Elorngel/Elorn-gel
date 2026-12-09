@@ -123,8 +123,8 @@ function ZoneEditor({ initial, onSave }) {
     <div>
       <p className="font-body text-sm text-muted mb-4 max-w-3xl">
         Cochez les communes où nous livrons. En mode Livraison, un client dont le code postal n'est
-        pas dans une commune cochée voit un message l'invitant à choisir le retrait au dépôt. Le
-        retrait n'est jamais limité. <strong>Tant qu'aucune commune n'est cochée, la livraison est
+        pas dans une commune cochée voit un message l'invitant à choisir le drive au dépôt. Le
+        drive n'est jamais limité. <strong>Tant qu'aucune commune n'est cochée, la livraison est
         acceptée partout.</strong>
       </p>
 

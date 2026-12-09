@@ -3,4 +3,4 @@
 export const DEFAULT_TELEPHONE = '02 56 31 11 97'
 export const DEFAULT_EMAIL = 'contact@bontin.fr'
 export const DEFAULT_ADRESSE = 'ZI de Keriel Nord, 29800 Plouédern'
-export const DEFAULT_BANDEAU = 'Retrait gratuit sous 24h à Plouédern'
+export const DEFAULT_BANDEAU = 'Drive gratuit sous 24h à Plouédern'

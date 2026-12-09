@@ -6,7 +6,7 @@ import { libelleRemiseBon, motifBonCommande } from '../lib/offres'
 const STATUTS = [
   { value: 'nouvelle', label: 'Nouvelle' },
   { value: 'preparee', label: 'Préparée' },
-  { value: 'livree', label: 'Livrée / Retirée' },
+  { value: 'livree', label: 'Livrée / Récupérée' },
 ]
 
 function formatDate(iso) {
@@ -55,7 +55,7 @@ export default function OrdersPanel() {
               {order.nom_client}
             </span>
             <span className="font-tag text-[11px] uppercase text-muted">
-              {order.mode === 'retrait' ? 'Retrait' : 'Livraison'}
+              {order.mode === 'retrait' ? 'Drive' : 'Livraison'}
             </span>
             {(order.creneau_retrait || order.creneau_livraison) && (
               <span className="font-tag text-[11px] text-muted hidden sm:inline">

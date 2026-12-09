@@ -77,7 +77,7 @@ export function articleIndisponible(produit, variante, mode) {
   if (produit.en_rupture) return 'Ce produit est en rupture de stock.'
   const source = variante || produit
   if (mode === 'retrait' ? source.dispo_retrait === false : source.dispo_livraison === false) {
-    return mode === 'retrait' ? "Pas disponible en retrait." : 'Pas disponible en livraison.'
+    return mode === 'retrait' ? "Pas disponible en drive." : 'Pas disponible en livraison.'
   }
   return ''
 }

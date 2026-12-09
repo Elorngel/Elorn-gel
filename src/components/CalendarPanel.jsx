@@ -23,7 +23,7 @@ import {
 
 const TYPES = [
   { cle: 'livraison', titre: 'Livraison', court: 'Liv.' },
-  { cle: 'retrait', titre: 'Retrait au dépôt', court: 'Ret.' },
+  { cle: 'retrait', titre: 'Drive au dépôt', court: 'Drive' },
 ]
 const MOIS = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
@@ -337,9 +337,9 @@ function CalendarEditor({ initialSemaine, initialJours, onSave }) {
             <input type="date" value={periode.au} onChange={(e) => setPeriode({ ...periode, au: e.target.value })} className={`${champDate} ml-1`} />
           </label>
           <select value={periode.quoi} onChange={(e) => setPeriode({ ...periode, quoi: e.target.value })} className={champDate}>
-            <option value="tout">livraison et retrait</option>
+            <option value="tout">livraison et drive</option>
             <option value="livraison">la livraison seulement</option>
-            <option value="retrait">le retrait seulement</option>
+            <option value="retrait">le drive seulement</option>
           </select>
           <button
             type="button"

@@ -312,7 +312,7 @@ function SiteSettingsPanel() {
       setDeliveryFeeDraft(settings.frais_livraison ?? 7)
       setMinimumDraft(settings.minimum_livraison ?? 30)
       setBadgeDraft(settings.hero_badge ?? '250 références')
-      setTitreDraft(settings.hero_titre ?? 'Le surgelé, en livraison ou en retrait')
+      setTitreDraft(settings.hero_titre ?? 'Le surgelé, en livraison ou en drive')
       setSousTitreDraft(
         settings.hero_sous_titre ??
           `Commandez chez vous, récupérez en point de retrait et économisez ${settings.remise_retrait ?? 10}% sur chaque commande retirée sur place.`
@@ -440,7 +440,7 @@ function SiteSettingsPanel() {
         <div className="flex items-center gap-3 border border-ink/20 p-2">
           <div>
             <label className="block font-tag text-[10px] uppercase text-muted mb-1">
-              Remise retrait
+              Remise drive
             </label>
             <div className="flex items-center gap-1">
               <input

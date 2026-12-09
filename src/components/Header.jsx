@@ -201,7 +201,7 @@ export default function Header({ activeCategory }) {
                 mode === 'retrait' ? 'bg-ink text-paper' : 'text-ink'
               }`}
             >
-              Retrait{discountPercent > 0 ? ` -${discountPercent}%` : ''}
+              Drive{discountPercent > 0 ? ` -${discountPercent}%` : ''}
             </button>
             <button
               onClick={() => setMode('livraison')}
@@ -433,7 +433,7 @@ export default function Header({ activeCategory }) {
                 mode === 'retrait' ? 'bg-ink text-paper' : 'text-ink'
               }`}
             >
-              Retrait{discountPercent > 0 ? ` -${discountPercent}%` : ''}
+              Drive{discountPercent > 0 ? ` -${discountPercent}%` : ''}
             </button>
             <button
               onClick={() => setMode('livraison')}
@@ -553,7 +553,7 @@ export default function Header({ activeCategory }) {
               onClick={() => setMenuOpen(false)}
               className="block mt-4 font-tag text-xs uppercase font-semibold text-forest"
             >
-              🎁 Petits formats — exclusif retrait
+              🎁 Petits formats — exclusif drive
             </a>
           )}
 

@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
     if (!d) return json({ erreur: 'Demande illisible.' }, 400)
 
     const mode = d.mode === 'retrait' ? 'retrait' : d.mode === 'livraison' ? 'livraison' : ''
-    if (!mode) return json({ erreur: 'Choisissez livraison ou retrait.' }, 400)
+    if (!mode) return json({ erreur: 'Choisissez livraison ou drive.' }, 400)
 
     const demandes = Array.isArray(d.lignes) ? d.lignes.slice(0, 100) : []
     if (demandes.length === 0) return json({ erreur: 'Votre panier est vide.' }, 400)

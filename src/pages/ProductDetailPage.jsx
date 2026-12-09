@@ -39,7 +39,7 @@ export default function ProductDetailPage({ id }) {
           titre: nomPage,
           description:
             resume(product.description) ||
-            `${nomPage} surgelé${product.poids ? `, ${product.poids}` : ''} : livraison autour de Landerneau ou retrait au dépôt de Plouédern (Finistère).`,
+            `${nomPage} surgelé${product.poids ? `, ${product.poids}` : ''} : livraison autour de Landerneau ou drive au dépôt de Plouédern (Finistère).`,
           chemin: adresse,
           indexer: product.actif !== false,
         }
@@ -274,14 +274,14 @@ export default function ProductDetailPage({ id }) {
             {!isAvailableInMode ? (
               <div className="border-y border-ink/15 py-4 mb-4">
                 <p className="font-body text-sm text-ink mb-2">
-                  Ce produit n'est disponible qu'en {isPickup ? 'livraison' : 'retrait'}
+                  Ce produit n'est disponible qu'en {isPickup ? 'livraison' : 'drive'}
                   {hasVariants && ' dans le conditionnement que tu recherches'}.
                 </p>
                 <button
                   onClick={() => setMode(isPickup ? 'livraison' : 'retrait')}
                   className="font-tag text-xs uppercase font-semibold text-forest underline"
                 >
-                  Voir en mode {isPickup ? 'livraison' : 'retrait'}
+                  Voir en mode {isPickup ? 'livraison' : 'drive'}
                 </button>
               </div>
             ) : (
@@ -319,7 +319,7 @@ export default function ProductDetailPage({ id }) {
                       )}
                       {isPickup && discountPercent > 0 && (
                         <span className="font-tag text-xs uppercase font-semibold text-forest">
-                          Retrait -{discountPercent}%
+                          Drive -{discountPercent}%
                         </span>
                       )}
                     </div>

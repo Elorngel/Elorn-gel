@@ -60,7 +60,7 @@ export default function Hero() {
           {settings ? settings.hero_badge ?? '250 références' : ''}
         </span>
         <h1 className="font-display text-4xl sm:text-5xl lg:text-5xl xl:text-6xl leading-[0.95] mb-4">
-          {settings ? settings.hero_titre ?? 'Le surgelé, en livraison ou en retrait' : ''}
+          {settings ? settings.hero_titre ?? 'Le surgelé, en livraison ou en drive' : ''}
         </h1>
         <p className="font-body text-sm text-stone/90 max-w-md mb-6">
           {settings

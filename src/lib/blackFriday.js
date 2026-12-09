@@ -9,7 +9,7 @@ export const BLACK_DEFAUT = {
   sur: 'Black Week · 23 → 29 novembre',
   titre1: 'Black',
   titre2: 'Friday',
-  texte: 'Toute la semaine, une sélection de surgelés à prix cassés. Livrés chez vous ou à retirer au dépôt de Plouédern.',
+  texte: 'Toute la semaine, une sélection de surgelés à prix cassés. Livrés chez vous ou à récupérer au drive de Plouédern.',
   bouton: "J'en profite",
   lien: '/promotions',
   menu: 'Black Week',

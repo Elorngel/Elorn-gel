@@ -34,7 +34,7 @@ function cadre({ infos, apercu, titre, sousTitre, contenu, pied }) {
 <tr><td align="center" style="padding:24px 12px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${C.paper};">
     <tr><td style="background:${C.ink};color:${C.stone};font:bold 11px ${TEXTE};letter-spacing:2px;text-transform:uppercase;padding:9px 24px;">
-      Surgelés en livraison ou en retrait
+      Surgelés en livraison ou en drive
     </td></tr>
     <tr><td style="padding:18px 24px;border-bottom:1px solid ${C.ligne};">
       <img src="${esc(infos.logo)}" alt="Bontin" height="48" style="display:block;height:48px;width:auto;border:0;">
@@ -64,7 +64,7 @@ function blocCreneau(c, infos) {
     : `${esc(c.adresse_livraison)}, ${esc(c.code_postal)} ${esc(c.ville)}`
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid ${C.forest};margin:0 0 20px;">
     <tr><td style="padding:12px 16px;">
-      <div style="font:bold 11px ${TEXTE};letter-spacing:1.5px;text-transform:uppercase;color:${C.forest};">${retrait ? 'Retrait au dépôt' : 'Livraison à domicile'}</div>
+      <div style="font:bold 11px ${TEXTE};letter-spacing:1.5px;text-transform:uppercase;color:${C.forest};">${retrait ? 'Drive au dépôt' : 'Livraison à domicile'}</div>
       ${creneau ? `<div style="font:400 24px/1.15 ${TITRE};color:${C.ink};padding-top:4px;">${esc(creneau)}</div>` : ''}
       <div style="font:14px/1.45 ${TEXTE};color:${C.muted};padding-top:4px;">${lieu}</div>
     </td></tr>
@@ -120,14 +120,14 @@ export function emailClient(c, infos) {
     ${tableauProduits(c)}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.stone};margin-top:22px;">
       <tr><td style="padding:12px 16px;font:14px/1.45 ${TEXTE};">
-        <strong>Paiement ${retrait ? 'au retrait' : 'à la livraison'}</strong> : carte bancaire, chèque ou espèces.
+        <strong>Paiement ${retrait ? 'au drive' : 'à la livraison'}</strong> : carte bancaire, chèque ou espèces.
         Rien n'a été débité en ligne.
       </td></tr>
     </table>
     ${bouton(`${infos.site}/mon-compte`, 'Voir mes commandes')}`
   return cadre({
     infos,
-    apercu: `Commande n° ${numeroCommande(c)} — ${retrait ? 'retrait' : 'livraison'}${creneau ? ` ${creneau}` : ''}`,
+    apercu: `Commande n° ${numeroCommande(c)} — ${retrait ? 'drive' : 'livraison'}${creneau ? ` ${creneau}` : ''}`,
     titre: 'Merci pour votre commande',
     sousTitre: `Commande n° ${numeroCommande(c)} · ${esc(dateCommande(c))}`,
     contenu,
@@ -158,8 +158,8 @@ export function emailAdmin(c, infos) {
     ${bouton(`${infos.site}/admin`, "Ouvrir l'administration")}`
   return cadre({
     infos,
-    apercu: `${c.nom_client} — ${retrait ? 'retrait' : 'livraison'} — ${Number(c.total).toFixed(2)} €`,
-    titre: retrait ? 'Nouvelle commande · retrait' : 'Nouvelle commande · livraison',
+    apercu: `${c.nom_client} — ${retrait ? 'drive' : 'livraison'} — ${Number(c.total).toFixed(2)} €`,
+    titre: retrait ? 'Nouvelle commande · drive' : 'Nouvelle commande · livraison',
     sousTitre: `N° ${numeroCommande(c)} · ${esc(dateCommande(c))}`,
     contenu,
     pied: `Répondre à cet email écrit directement au client${c.email ? ` (${esc(c.email)})` : ''}.`,
@@ -238,7 +238,7 @@ export function emailBienvenue(client, infos, { bon, codeParrain } = {}) {
       <strong>${esc(client.email)}</strong> et le mot de passe que vous avez choisi.</p>
     <p style="margin:0 0 6px;">Avec votre compte, vous pouvez :</p>
     <ul style="margin:0 0 18px;padding-left:20px;">
-      <li style="margin-bottom:4px;">commander en livraison ou en retrait au dépôt de Plouédern, sans ressaisir vos coordonnées ;</li>
+      <li style="margin-bottom:4px;">commander en livraison ou en drive au dépôt de Plouédern, sans ressaisir vos coordonnées ;</li>
       <li style="margin-bottom:4px;">retrouver vos commandes et modifier vos informations dans « Mon compte » ;</li>
       <li>parrainer vos proches et recevoir un bon d'achat.</li>
     </ul>
@@ -264,7 +264,7 @@ export function emailBienvenue(client, infos, { bon, codeParrain } = {}) {
     ${bouton(`${infos.site}/catalogue`, 'Découvrir le catalogue')}`
   return cadre({
     infos,
-    apercu: 'Votre compte Bontin est créé : vous pouvez commander en livraison ou en retrait.',
+    apercu: 'Votre compte Bontin est créé : vous pouvez commander en livraison ou en drive.',
     titre: 'Bienvenue chez Bontin',
     sousTitre: 'Votre compte est bien créé',
     contenu,

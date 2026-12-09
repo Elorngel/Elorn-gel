@@ -63,10 +63,10 @@ export const cgv = `
 <p><strong>Les photographies présentées sur le site ne sont pas contractuelles et ne peuvent assurer une parfaite similitude avec le produit livré (variations possibles de présentation, taille, forme ou couleur).</strong></p>
 <p><strong>Boissons alcoolisées.</strong> La vente d’alcool est interdite aux mineurs de moins de 18 ans (article L3342-1 du Code de la santé publique). En commandant ces produits, le client atteste être majeur ; la date de naissance de son compte est vérifiée et une pièce d’identité peut être demandée à la remise de la commande, qui peut être refusée à défaut. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
 <h2>3. Prix et paiement</h2>
-<p>Les prix affichés sur le site sont exprimés en euros, toutes taxes comprises (TTC).<br>Les frais de livraison sont indiqués lors de la commande.<br>Le paiement s’effectue à la livraison (ou lors du retrait au dépôt), par carte bancaire, chèque ou espèces.</p>
+<p>Les prix affichés sur le site sont exprimés en euros, toutes taxes comprises (TTC).<br>Les frais de livraison sont indiqués lors de la commande.<br>Le paiement s’effectue à la livraison (ou lors du passage au drive, au dépôt), par carte bancaire, chèque ou espèces.</p>
 <p>Les codes promo et les bons d’achat (parrainage) s’appliquent sur le montant des produits, hors frais de livraison, selon les conditions indiquées sur le site au moment de la commande (page « Parrainage » pour le parrainage). Un code promo n’est utilisable qu’une fois par compte client ; un seul avantage est appliqué par commande : un code promo et un bon d’achat ne se cumulent pas (le plus avantageux pour le client est retenu automatiquement). Ils ne sont ni remboursables ni échangeables contre de l’argent.</p>
 <h2>4. Livraison</h2>
-<p>La livraison est effectuée à l’adresse indiquée par le client dans les zones géographiques desservies par le vendeur.<br>Un minimum de commande de {{MINIMUM_LIVRAISON}} de produits (hors frais de livraison, avant code promo et bon d’achat) est requis pour la livraison ; il ne s’applique pas au retrait au dépôt.<br>Le client s’engage à être présent au créneau convenu afin de réceptionner les produits.<br>En cas d’absence, la responsabilité du vendeur ne pourra être engagée pour la perte des produits, ceux-ci ne pouvant être représentés ultérieurement si la chaîne du froid n’a pas été respectée.</p>
+<p>La livraison est effectuée à l’adresse indiquée par le client dans les zones géographiques desservies par le vendeur.<br>Un minimum de commande de {{MINIMUM_LIVRAISON}} de produits (hors frais de livraison, avant code promo et bon d’achat) est requis pour la livraison ; il ne s’applique pas au drive (retrait au dépôt).<br>Le client s’engage à être présent au créneau convenu afin de réceptionner les produits.<br>En cas d’absence, la responsabilité du vendeur ne pourra être engagée pour la perte des produits, ceux-ci ne pouvant être représentés ultérieurement si la chaîne du froid n’a pas été respectée.</p>
 <h2>5. Droit de rétractation</h2>
 <p>Conformément à l’article <strong>L221-28 du Code de la consommation</strong>, le droit de rétractation ne s’applique pas à la fourniture de biens susceptibles de se détériorer ou de se périmer rapidement, tels que les <strong>produits alimentaires surgelés</strong>.<br>En conséquence, toute commande est <strong>ferme et définitive</strong> après validation.</p>
 <h2>6. Réclamations</h2>
@@ -97,8 +97,8 @@ moyens nécessaires pour accéder et utiliser ce site.
 <h2>Article 3 — Fonctionnement du site</h2>
 <p>
 Le site permet de consulter le catalogue de produits surgelés d'ELORN
-GEL, de constituer un panier et de passer commande en vue d'un retrait
-au dépôt ou d'une livraison. Le panier est conservé localement sur
+GEL, de constituer un panier et de passer commande en vue d'un passage au drive
+(retrait au dépôt) ou d'une livraison. Le panier est conservé localement sur
 l'appareil de l'utilisateur.
 </p>
 
@@ -152,7 +152,7 @@ forme chiffrée que personne, y compris nous, ne peut relire.
 
 <h2>Pourquoi ?</h2>
 <p>
-<strong>Gérer votre compte et vos commandes</strong> (préparation, livraison ou retrait, historique,
+<strong>Gérer votre compte et vos commandes</strong> (préparation, livraison ou drive, historique,
 service client) : c'est nécessaire à l'exécution de votre commande.<br>
 <strong>Vous envoyer nos offres par email, dont votre bon d'achat d'anniversaire</strong> : uniquement si
 vous l'avez accepté. Vous pouvez retirer cet accord à tout moment depuis « Mon compte ».<br>

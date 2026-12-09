@@ -52,7 +52,7 @@ export function printBonDeCommande(commande, lignes) {
         <div><strong>Client :</strong> ${esc(commande.nom_client)}</div>
         <div><strong>Téléphone :</strong> ${esc(commande.telephone)}</div>
         ${commande.email ? `<div><strong>Email :</strong> ${esc(commande.email)}</div>` : ''}
-        <div><strong>Mode :</strong> ${commande.mode === 'retrait' ? 'Retrait au dépôt' : 'Livraison'}</div>
+        <div><strong>Mode :</strong> ${commande.mode === 'retrait' ? 'Drive au dépôt' : 'Livraison'}</div>
         ${commande.creneau_retrait ? `<div><strong>Créneau :</strong> ${esc(commande.creneau_retrait)}</div>` : ''}
         ${commande.creneau_livraison ? `<div><strong>Créneau :</strong> ${esc(commande.creneau_livraison)}</div>` : ''}
         ${commande.adresse_livraison ? `<div><strong>Adresse :</strong> ${esc(commande.adresse_livraison)}, ${esc(commande.code_postal)} ${esc(commande.ville)}</div>` : ''}

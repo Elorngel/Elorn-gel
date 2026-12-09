@@ -4,9 +4,9 @@ import { pageVue } from './statistiques'
 // Titre de l'onglet, résumé et adresse officielle de chaque page : ce que Google affiche dans ses
 // résultats. Les pages privées (panier, compte, recherche, admin) sont marquées « ne pas indexer ».
 const SITE = 'https://bontin.fr'
-const TITRE_DEFAUT = 'Bontin — Surgelés en livraison ou en retrait'
+const TITRE_DEFAUT = 'Bontin — Surgelés en livraison ou en drive'
 export const DESCRIPTION_DEFAUT =
-  'Bontin : produits surgelés livrés chez vous ou à retirer au dépôt de Plouédern (Finistère). Commandez en ligne, payez à la livraison ou au retrait.'
+  'Bontin : produits surgelés livrés chez vous ou à récupérer au drive de Plouédern (Finistère). Commandez en ligne, payez à la livraison ou au drive.'
 
 function balise(selecteur, creer) {
   let el = document.head.querySelector(selecteur)

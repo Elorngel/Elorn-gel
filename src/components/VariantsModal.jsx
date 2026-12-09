@@ -154,7 +154,7 @@ export default function VariantsModal({ product, onClose }) {
                         }
                         className="w-3.5 h-3.5"
                       />
-                      <span className="font-tag text-[11px] text-muted">Retrait</span>
+                      <span className="font-tag text-[11px] text-muted">Drive</span>
                     </label>
                   </div>
                 </div>

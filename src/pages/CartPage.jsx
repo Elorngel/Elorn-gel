@@ -448,7 +448,7 @@ export default function CartPage() {
               <div className="bg-paper border border-ink/15 p-4 mb-4">
                 <div className="flex justify-between font-tag text-xs uppercase text-muted mb-1">
                   <span>Mode</span>
-                  <span>{mode === 'retrait' ? `Retrait${discountPercent > 0 ? ` -${discountPercent}%` : ''}` : 'Livraison'}</span>
+                  <span>{mode === 'retrait' ? `Drive${discountPercent > 0 ? ` -${discountPercent}%` : ''}` : 'Livraison'}</span>
                 </div>
                 <div className="flex justify-between font-body text-sm text-ink pt-2 border-t border-ink/15">
                   <span>Sous-total</span>
@@ -482,7 +482,7 @@ export default function CartPage() {
                       onClick={() => setMode('retrait')}
                       className="mt-2 border border-ink font-tag text-xs font-semibold uppercase px-3 py-1.5 hover:bg-stone"
                     >
-                      Passer en retrait au dépôt (sans minimum)
+                      Passer en drive au dépôt (sans minimum)
                     </button>
                   </div>
                 )}
@@ -525,19 +525,19 @@ export default function CartPage() {
                       )}
                       {modeCode && (
                         <span className="block font-tag text-[11px] text-muted">
-                          valable {modeCode === 'retrait' ? 'en retrait au dépôt' : 'en livraison'} uniquement
+                          valable {modeCode === 'retrait' ? 'en drive au dépôt' : 'en livraison'} uniquement
                         </span>
                       )}
                       {calcul.codeMauvaisMode && (
                         <span className="block font-tag text-[11px] text-rust">
                           Pas appliqué : ce code est valable{' '}
-                          {modeCode === 'retrait' ? 'en retrait au dépôt' : 'en livraison'} uniquement.{' '}
+                          {modeCode === 'retrait' ? 'en drive au dépôt' : 'en livraison'} uniquement.{' '}
                           <button
                             type="button"
                             onClick={() => setMode(modeCode)}
                             className="underline uppercase hover:text-ink"
                           >
-                            Passer en {modeCode === 'retrait' ? 'retrait' : 'livraison'}
+                            Passer en {modeCode === 'retrait' ? 'drive' : 'livraison'}
                           </button>
                         </span>
                       )}
@@ -744,14 +744,14 @@ export default function CartPage() {
                       <p className="font-body text-sm text-ink">
                         Désolé, nous ne livrons pas encore à cette adresse (code postal{' '}
                         <strong>{coord.codePostal.trim()}</strong>). Vous pouvez choisir le
-                        retrait au dépôt, ou nous appeler au{' '}
+                        drive au dépôt, ou nous appeler au{' '}
                         {settings?.contact_telephone || DEFAULT_TELEPHONE}.
                       </p>
                     ) : (
                       <p className="font-body text-sm text-ink">
                         Ce code postal est partagé par plusieurs communes, et nous ne livrons
                         que : <strong>{zone.desservies.join(', ')}</strong>. Indiquez le nom de
-                        votre commune dans « Ville », ou choisissez le retrait au dépôt.
+                        votre commune dans « Ville », ou choisissez le drive au dépôt.
                       </p>
                     )}
                     <button
@@ -759,7 +759,7 @@ export default function CartPage() {
                       onClick={() => setMode('retrait')}
                       className="mt-2 border border-ink font-tag text-xs font-semibold uppercase px-3 py-1.5 hover:bg-stone"
                     >
-                      Passer en retrait au dépôt
+                      Passer en drive au dépôt
                     </button>
                   </div>
                 )}
@@ -781,7 +781,7 @@ export default function CartPage() {
                     </p>
 
                     <label className="block font-tag text-[11px] uppercase text-muted mb-1">
-                      Jour de retrait
+                      Jour de passage au drive
                     </label>
                     <select
                       required

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bontin — réel bûche façon Rocher</title>
+<!--
+  Réel 9:16 (1080 × 1920), 15 secondes : la bûche façon Rocher (rubrique « Les fêtes »).
+  Charte des bûches du kit de décembre (docs/fetes-decembre) : bleu nuit, arcs et étoiles dorés, arche dorée,
+  carte à coins coupés. La coupe reprend le schéma du fournisseur (2e photo de la fiche), redessinée et animée.
+  Textes repris de la publication du 7/12 et de la fiche produit (26,90 €, glacée, 8 parts, 650 g).
+  · Aperçu : ouvrir ce fichier dans Chrome → l'animation tourne en boucle.
+    (ajouter ?t=7.5 à la fin de l'adresse pour figer l'image à 7,5 s)
+  · Vidéo MP4 : dans le Terminal, depuis le dossier motion/ → npm run render:rocher
+-->
+<style>
+  @font-face { font-family: 'Bebas Neue'; font-weight: 400; src: url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 600; src: url(assets/fonts/public-sans-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 700; src: url(assets/fonts/public-sans-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Roboto Condensed'; font-weight: 600; src: url(assets/fonts/roboto-condensed-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Roboto Condensed'; font-weight: 700; src: url(assets/fonts/roboto-condensed-latin-700-normal.woff2) format('woff2'); }
+
+  /* Charte des bûches (kit de décembre) */
+  :root {
+    --nuit: #0c2d57;
+    --or: #d9b86a;
+    --paper: #fbfaf6;
+    --rust: #a34428;
+    --ink: #1b231a;
+    --gris: #4c5248;
+    /* Couches de la bûche (schéma du fournisseur) */
+    --coque: #984d02;
+    --riz: #fee4c7;
+    --praline: #d9935a;
+    --caramel: #7b3f0b;
+    --vanille: #fef0da;
+    --meringue: #f9f8f5;
+    --texte-buche: #3a1a05;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #050d1a; overflow: hidden; }
+
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--nuit); color: var(--paper);
+    font-family: 'Public Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.render #stage { left: 0; top: 0; transform: none !important; }
+
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--nuit); }
+  /* Motif d'arcs dorés de la charte des fêtes */
+  .arcs {
+    position: absolute; inset: 0; opacity: .2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23d9b86a' stroke-width='1'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40'/%3E%3Cpath d='M10 40 A30 30 0 0 1 70 40'/%3E%3Cpath d='M20 40 A20 20 0 0 1 60 40'/%3E%3Cpath d='M30 40 A10 10 0 0 1 50 40'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 40px;
+  }
+  /* Étoiles dorées qui tombent, derrière les contenus */
+  .fond-etoiles { position: absolute; inset: 0; overflow: hidden; }
+  .etoile { position: absolute; left: 0; top: 0; }
+  .abs { position: absolute; }
+  .center { left: 0; width: 1080px; display: flex; justify-content: center; text-align: center; }
+  .shade { position: absolute; inset: 0; background: #050d1a; opacity: 0; z-index: 50; }
+  .lead { position: absolute; left: 0; top: -90px; width: 100%; height: 90px; background: var(--or); }
+
+  .display {
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+    line-height: .86; text-transform: uppercase; white-space: nowrap;
+  }
+  .tag {
+    font-family: 'Roboto Condensed', sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3em; white-space: nowrap;
+  }
+  .mask { display: block; overflow: hidden; padding: .16em 0 .04em; margin: -.16em 0 -.04em; }
+  .mask > .in { display: block; }
+  .logo-blanc { filter: brightness(0) invert(1); height: 70px; }
+
+  /* Cadre photo : plein écran au départ, arche dorée ensuite */
+  #cadre { overflow: hidden; background: #071d3a; }
+  #cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block; transform-origin: 56% 47%; }
+  #cadre-degrade { position: absolute; left: 0; right: 0; bottom: 0; height: 760px;
+    background: linear-gradient(180deg, rgba(12, 45, 87, 0) 0%, rgba(12, 45, 87, .75) 45%, rgba(12, 45, 87, .97) 100%); }
+  #cadre-filet { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 6px rgba(217, 184, 106, 0); }
+
+  /* La coupe */
+  .coupe text { font-family: 'Roboto Condensed'; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: var(--texte-buche); }
+  .coupe .riz { transform-box: fill-box; transform-origin: center; }
+  .coupe #caramel, .coupe #meringue { transform-box: fill-box; }
+  .coupe #caramel { transform-origin: left center; }
+  .coupe #meringue { transform-origin: center; }
+
+  /* Carte finale : coins coupés + filet or */
+  .carte { background: var(--paper); color: var(--ink); text-align: center;
+    clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 30px, 100% calc(100% - 30px), calc(100% - 30px) 100%, 30px 100%, 0 calc(100% - 30px), 0 30px); }
+  .carte::before { content: ''; position: absolute; inset: 16px; border: 2px solid var(--or);
+    clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px); }
+  .stamp { background: var(--rust); color: var(--paper); white-space: nowrap; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+  .cta-btn {
+    display: flex; align-items: center; gap: 20px; height: 100px; padding: 0 44px; background: var(--nuit); color: var(--paper);
+    font-family: 'Roboto Condensed'; font-weight: 700; font-size: 36px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .cta-btn svg { width: 42px; height: 42px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ 1. ACCROCHE (gros plan) PUIS LA BÛCHE DANS SON ARCHE ============ -->
+  <section class="scene" id="s1">
+    <div class="arcs"></div>
+    <div class="fond-etoiles"></div>
+    <div class="shade"></div>
+    <div class="abs" id="cadre" style="left:0; top:0; width:1080px; height:1290px">
+      <img id="cadre-img" src="assets/img/fetes/buche-rocher-hd.jpg" alt="">
+      <div id="cadre-degrade"></div>
+      <div id="cadre-filet"></div>
+    </div>
+    <div class="abs center" style="top:128px"><img class="logo-blanc" id="s1-logo" src="assets/img/logo.png" alt=""></div>
+
+    <div class="abs center tag" id="s1-tag" style="top:1000px; font-size:34px; color:var(--or)">
+      <span class="mask"><span class="in">✦ Les bûches de Noël ✦</span></span>
+    </div>
+    <div class="abs center display" id="s1-accroche" style="top:1052px; font-size:224px; flex-direction:column; align-items:center">
+      <span class="mask"><span class="in">Fans de</span></span>
+      <span class="mask" style="color:var(--or)"><span class="in">praliné&nbsp;?</span></span>
+    </div>
+
+    <div class="abs center tag" id="s1-tag2" style="top:1120px; font-size:34px; color:var(--or)">
+      <span class="mask"><span class="in">✦ La bûche glacée ✦</span></span>
+    </div>
+    <div class="abs center display" id="s1-titre" style="top:1170px; font-size:160px; flex-direction:column; align-items:center">
+      <span class="mask"><span class="in">Bûche</span></span>
+      <span class="mask"><span class="in">façon Rocher</span></span>
+    </div>
+  </section>
+
+  <!-- ============ 2. ET DEDANS ? (la coupe, couche par couche) ============ -->
+  <section class="scene" id="s2">
+    <div class="lead"></div>
+    <div class="arcs"></div>
+    <div class="fond-etoiles"></div>
+    <div class="shade"></div>
+    <div class="abs center tag" style="top:186px; font-size:34px; color:var(--or)">
+      <span class="mask"><span class="in">✦ Ce qu'il y a dedans ✦</span></span>
+    </div>
+    <div class="abs center display" id="s2-titre" style="top:238px; font-size:190px">
+      <span class="mask"><span class="in">Et dedans&nbsp;?</span></span>
+    </div>
+    <div class="abs center tag" id="s2-coque" style="top:462px; font-size:29px; letter-spacing:.14em; color:var(--or); flex-direction:column; align-items:center">
+      <span class="mask"><span class="in">Coque chocolat au lait &amp; riz soufflé</span></span>
+      <i id="s2-coque-trait" style="display:block; width:3px; height:40px; background:var(--or); margin-top:8px"></i>
+    </div>
+    <svg class="abs coupe" id="coupe" style="left:110px; top:546px" width="860" height="720" viewBox="0 0 860 720">
+      <defs>
+        <clipPath id="interieur"><path d="M30 720 L30 430 A400 400 0 0 1 830 430 L830 720 Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#interieur)">
+        <rect id="praline" x="0" y="0" width="860" height="0" fill="#d9935a"/>
+        <rect id="vanille" x="0" y="492" width="860" height="0" fill="#fef0da"/>
+        <rect id="caramel" x="150" y="470" width="560" height="22" fill="#7b3f0b"/>
+        <rect id="meringue" x="240" y="598" width="380" height="54" fill="#f9f8f5" stroke="#d6cfbf" stroke-width="2"/>
+      </g>
+      <path id="coque" d="M15 720 L15 430 A415 415 0 0 1 845 430 L845 720" fill="none" stroke="#984d02" stroke-width="30" pathLength="100" stroke-dasharray="100 102"/>
+      <g id="riz"></g>
+      <text id="t-praline" x="430" y="318" text-anchor="middle" font-size="38">CRÈME GLACÉE PRALINÉ</text>
+      <text id="t-caramel" x="430" y="456" text-anchor="middle" font-size="30">CŒUR CARAMEL AU LAIT</text>
+      <text id="t-vanille" x="430" y="566" text-anchor="middle" font-size="38">CRÈME GLACÉE VANILLE</text>
+      <text id="t-meringue" x="430" y="634" text-anchor="middle" font-size="28">MERINGUE</text>
+    </svg>
+    <div class="abs center" id="s2-fin" style="top:1300px; font-family:'Public Sans'; font-weight:600; font-size:38px; color:var(--paper)">
+      <span class="mask"><span class="in">Une bûche intensément gourmande.</span></span>
+    </div>
+  </section>
+
+  <!-- ============ 3. LA FICHE + APPEL À L'ACTION ============ -->
+  <section class="scene" id="s3">
+    <div class="lead"></div>
+    <div class="arcs"></div>
+    <div class="fond-etoiles"></div>
+    <div class="abs center" style="top:118px"><img class="logo-blanc" id="s3-logo" src="assets/img/logo.png" alt=""></div>
+    <div class="abs" id="s3-arche" style="left:240px; top:230px; width:600px; height:640px; border-radius:300px 300px 0 0; overflow:hidden">
+      <img id="s3-img" src="assets/img/fetes/buche-rocher-hd.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%">
+      <div class="abs" style="inset:0; border-radius:inherit; box-shadow: inset 0 0 0 6px var(--or)"></div>
+    </div>
+    <div class="abs carte" id="s3-carte" style="left:90px; top:820px; width:900px; height:560px">
+      <div class="abs center tag" style="left:0; width:900px; top:62px; font-size:27px; letter-spacing:.3em; color:var(--rust)">
+        <span class="mask"><span class="in">Pour les fans de praliné</span></span>
+      </div>
+      <div class="abs center display" style="left:0; width:900px; top:104px; font-size:120px; color:var(--nuit)">
+        <span class="mask"><span class="in">Bûche façon Rocher</span></span>
+      </div>
+      <div class="abs center" style="left:0; width:900px; top:244px; align-items:center; gap:30px">
+        <span class="mask"><span class="in" style="font-family:'Roboto Condensed'; font-weight:700; font-size:31px; letter-spacing:.08em; text-transform:uppercase; line-height:1.25; text-align:right">Glacée · 8 parts<br>650 g</span></span>
+        <span class="stamp display" id="s3-prix" style="font-size:96px; padding:18px 40px 4px">26,90&nbsp;€</span>
+      </div>
+      <div class="abs center" style="left:0; width:900px; top:398px">
+        <div class="cta-btn" id="s3-btn">
+          <span>Je la commande sur bontin.fr</span>
+          <svg viewBox="0 0 24 24" id="s3-fleche"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="abs center tag" id="s3-dates" style="top:1412px; font-size:27px; letter-spacing:.14em; color:var(--or)">
+      Livraison jusqu'au 23/12 · retrait jusqu'au 24/12 midi
+    </div>
+  </section>
+
+</div>
+
+<svg id="fx" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// Réglages
+// ---------------------------------------------------------------------------
+const CONFIG = {
+  duration: 15,     // secondes
+  fps: 30,          // images par seconde de la vidéo
+  shutter: 0.5,     // flou de mouvement (0 = aucun, 0.5 = obturateur à 180°)
+}
+const ETOILE = 'M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z'
+
+const params = new URLSearchParams(location.search)
+const RENDER = params.has('render')
+if (RENDER) document.body.classList.add('render')
+
+const $ = (s, root = document) => root.querySelector(s)
+const $$ = (s, root = document) => [...root.querySelectorAll(s)]
+
+gsap.config({ force3D: false })
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+
+// Fonctions rappelées après chaque image (étoiles…)
+const afterRender = []
+const sync = () => afterRender.forEach((f) => f())
+
+// --- Petits outils d'animation -------------------------------------------
+const rise = (targets, at, { d = 0.75, stagger = 0.08, ease = 'expo.out' } = {}) =>
+  tl.fromTo(targets, { yPercent: 140 }, { yPercent: 0, duration: d, stagger, ease }, at)
+const sortir = (targets, at, { d = 0.4, stagger = 0.05 } = {}) =>
+  tl.to(targets, { yPercent: -140, duration: d, stagger, ease: 'power3.in' }, at)
+const wipe = (targets, at, { d = 0.5, ease = 'expo.out', stagger = 0 } = {}) =>
+  tl.fromTo(targets, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: d, ease, stagger }, at)
+const apparaitre = (targets, at, d = 0.5) =>
+  tl.fromTo(targets, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: d }, at)
+
+// Passage vertical : le suivant monte, le précédent s'efface
+function monter(from, to, at, d = 0.5) {
+  tl.set(to, { visibility: 'visible' }, at)
+  tl.fromTo(to, { y: 1920 + 90 }, { y: 0, duration: d, ease: 'power4.inOut' }, at)
+  tl.to(from, { y: -380, duration: d, ease: 'power4.inOut' }, at)
+  const shade = $('.shade', from)
+  if (shade) tl.to(shade, { opacity: 0.6, duration: d, ease: 'power2.in' }, at)
+  tl.set(from, { visibility: 'hidden' }, at + d)
+}
+
+// Flou de mouvement (vidéo seulement), proportionnel au déplacement depuis l'image précédente
+const blurred = []
+function trackBlur(measureEl, filterEl = measureEl) {
+  const ns = 'http://www.w3.org/2000/svg'
+  const id = 'mb' + blurred.length
+  const filter = document.createElementNS(ns, 'filter')
+  filter.setAttribute('id', id)
+  filter.setAttribute('x', '-20%')
+  filter.setAttribute('width', '140%')
+  filter.setAttribute('y', '-40%')
+  filter.setAttribute('height', '180%')
+  filter.setAttribute('color-interpolation-filters', 'sRGB')
+  const gauss = document.createElementNS(ns, 'feGaussianBlur')
+  gauss.setAttribute('stdDeviation', '0 0')
+  filter.appendChild(gauss)
+  $('#fx').appendChild(filter)
+  blurred.push({ measureEl, filterEl, id, gauss, last: null })
+}
+function applyBlur(sequential) {
+  blurred.forEach((b) => {
+    const x = gsap.getProperty(b.measureEl, 'x')
+    const y = gsap.getProperty(b.measureEl, 'y')
+    const dx = sequential && b.last ? Math.abs(x - b.last.x) : 0
+    const dy = sequential && b.last ? Math.abs(y - b.last.y) : 0
+    b.last = { x, y }
+    const sx = Math.min(140, dx * CONFIG.shutter * 0.3)
+    const sy = Math.min(140, dy * CONFIG.shutter * 0.3)
+    if (sx < 0.6 && sy < 0.6) {
+      b.filterEl.style.filter = ''
+    } else {
+      b.gauss.setAttribute('stdDeviation', `${sx.toFixed(2)} ${sy.toFixed(2)}`)
+      b.filterEl.style.filter = `url(#${b.id})`
+    }
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Éléments générés
+// ---------------------------------------------------------------------------
+function prepare() {
+  // Grains de riz soufflé le long de la coque (côté gauche, dôme, côté droit)
+  const points = []
+  for (let y = 700; y > 440; y -= 56) points.push([15, y])
+  for (let a = 180; a >= 0; a -= 7.6) {
+    const r = (a * Math.PI) / 180
+    points.push([430 + 415 * Math.cos(r), 430 - 415 * Math.sin(r)])
+  }
+  for (let y = 440; y <= 700; y += 56) points.push([845, y])
+  const hasard = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x) }
+  $('#riz').innerHTML = points.map(([x, y], i) =>
+    `<circle class="riz" cx="${(x + (hasard(i, 1) - 0.5) * 6).toFixed(1)}" cy="${(y + (hasard(i, 2) - 0.5) * 6).toFixed(1)}" r="${(6.5 + hasard(i, 3) * 3).toFixed(1)}" fill="#fee4c7"/>`).join('')
+
+  // Étoiles dorées : mêmes positions sur chaque écran, derrière les contenus
+  const etoiles = Array.from({ length: 22 }, (_, i) => ({
+    x: hasard(i, 11) * 1080, y: hasard(i, 12) * 2020, v: 40 + hasard(i, 13) * 60, t: 12 + hasard(i, 14) * 26,
+    phase: hasard(i, 15), balancement: 8 + hasard(i, 16) * 22, op: 0.35 + hasard(i, 17) * 0.55,
+  }))
+  const couches = $$('.fond-etoiles')
+  couches.forEach((c) => {
+    c.innerHTML = etoiles.map((e) => `<svg class="etoile" viewBox="0 0 20 20" width="${e.t}" height="${e.t}"><path fill="#d9b86a" d="${ETOILE}"/></svg>`).join('')
+  })
+  afterRender.push(() => {
+    const t = tl.time()
+    const styles = etoiles.map((e) => {
+      const y = ((e.y + e.v * t) % 2020) - 50
+      const x = e.x + Math.sin(t * 0.8 + e.phase * 6.28) * e.balancement
+      const scintille = 0.55 + 0.45 * Math.sin(t * 3 + e.phase * 6.28)
+      return [`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(t * 25 + e.phase * 90).toFixed(1)}deg)`, (e.op * scintille).toFixed(3)]
+    })
+    couches.forEach((c) => {
+      if (c.closest('.scene').style.visibility === 'hidden') return
+      Array.from(c.children).forEach((svg, i) => {
+        svg.style.transform = styles[i][0]
+        svg.style.opacity = styles[i][1]
+      })
+    })
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Construction de la timeline
+// ---------------------------------------------------------------------------
+function build() {
+  const S = [$('#s1'), $('#s2'), $('#s3')]
+  gsap.set(S.slice(1), { y: 1920 + 90, visibility: 'hidden' })
+  S.forEach((s, i) => gsap.set(s, { zIndex: i + 1 }))
+  const T = [5.6, 10.6]
+  monter(S[0], S[1], T[0])
+  monter(S[1], S[2], T[1])
+
+  // ===== 1. Gros plan « Fans de praliné ? », puis la bûche dans son arche ==
+  tl.fromTo('#cadre-img', { scale: 1.5 }, { scale: 1.34, duration: 2.4, ease: 'none' }, 0)
+  wipe('#s1-tag .in', 0.1, { d: 0.6 })
+  rise('#s1-accroche .in', 0.15, { d: 0.8, stagger: 0.1 })
+  sortir($$('#s1-tag .in, #s1-accroche .in'), 2.2)
+  // Le cadre se resserre en arche dorée, la photo recule
+  tl.to('#cadre', { left: 140, top: 236, width: 800, height: 860, borderTopLeftRadius: 400, borderTopRightRadius: 400, duration: 0.95, ease: 'power3.inOut' }, 2.35)
+  tl.to('#cadre-img', { scale: 1.0, duration: 0.95, ease: 'power3.inOut' }, 2.35)
+  tl.to('#cadre-degrade', { opacity: 0, duration: 0.6, ease: 'none' }, 2.45)
+  tl.to('#cadre-filet', { boxShadow: 'inset 0 0 0 6px rgba(217,184,106,1)', duration: 0.4, ease: 'none' }, 2.95)
+  tl.fromTo('#s1-logo', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 }, 2.95)
+  wipe('#s1-tag2 .in', 3.0, { d: 0.6 })
+  rise('#s1-titre .in', 3.05, { d: 0.8, stagger: 0.1 })
+  tl.fromTo('#cadre-img', { scale: 1.0 }, { scale: 1.06, duration: 2.3, ease: 'none', immediateRender: false }, 3.3)
+
+  // ===== 2. Et dedans ? La coupe se construit couche par couche ==========
+  const t2 = T[0]
+  wipe($$('#s2 .tag .in')[0], t2 + 0.25, { d: 0.6 })
+  rise('#s2-titre .in', t2 + 0.15, { d: 0.8 })
+  tl.fromTo('#coque', { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, t2 + 0.45)
+  tl.fromTo('#riz circle', { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)', stagger: 0.012 }, t2 + 0.95)
+  tl.fromTo('#praline', { attr: { height: 0 } }, { attr: { height: 492 }, duration: 0.6, ease: 'power2.out' }, t2 + 1.25)
+  apparaitre('#t-praline', t2 + 1.5)
+  tl.fromTo('#caramel', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power3.out' }, t2 + 1.85)
+  apparaitre('#t-caramel', t2 + 2.0)
+  tl.fromTo('#vanille', { attr: { height: 0 } }, { attr: { height: 228 }, duration: 0.5, ease: 'power2.out' }, t2 + 2.3)
+  apparaitre('#t-vanille', t2 + 2.55)
+  tl.fromTo('#meringue', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2.5)' }, t2 + 2.85)
+  apparaitre('#t-meringue', t2 + 3.0)
+  rise('#s2-coque .in', t2 + 3.25, { d: 0.7 })
+  tl.fromTo('#s2-coque-trait', { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.4, ease: 'power2.out' }, t2 + 3.45)
+  rise('#s2-fin .in', t2 + 3.6, { d: 0.7 })
+
+  // ===== 3. La fiche, le prix et le bouton ===============================
+  const t3 = T[1]
+  tl.fromTo('#s3-logo', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 }, t3 + 0.2)
+  tl.fromTo('#s3-arche', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8 }, t3 + 0.25)
+  tl.fromTo('#s3-img', { scale: 1.14 }, { scale: 1.02, duration: 3.5, ease: 'power1.out' }, t3 + 0.25)
+  tl.fromTo('#s3-carte', { y: 320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.3)' }, t3 + 0.45)
+  rise('#s3-carte .in', t3 + 0.65, { d: 0.75, stagger: 0.07 })
+  tl.fromTo('#s3-prix', { scale: 2.1, rotation: -22, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: 0.42, ease: 'back.out(2)' }, t3 + 1.0)
+  wipe('#s3-btn', t3 + 1.25, { d: 0.55 })
+  tl.fromTo('#s3-fleche', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, t3 + 1.5)
+  apparaitre('#s3-dates', t3 + 1.5, 0.6)
+  tl.to('#s3-btn', { keyframes: { scale: [1, 0.95, 1] }, duration: 0.42, ease: 'power2.out' }, t3 + 2.7)
+  tl.to('#s3-fleche', { keyframes: { x: [0, 14, 0] }, duration: 0.6, ease: 'sine.inOut', repeat: 1 }, t3 + 3.2)
+
+  // Éléments qui reçoivent le flou de mouvement
+  S.forEach((scene) => trackBlur(scene))
+  trackBlur($('#s3-carte'))
+
+  // Durée totale exacte
+  tl.set({}, {}, CONFIG.duration)
+}
+
+// ---------------------------------------------------------------------------
+// Démarrage
+// ---------------------------------------------------------------------------
+function layout() {
+  if (RENDER) return
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920)
+  gsap.set('#stage', { xPercent: -50, yPercent: -50, scale: s })
+}
+
+async function start() {
+  prepare()
+  const faces = ['400 100px "Bebas Neue"', '600 40px "Public Sans"', '700 40px "Public Sans"', '600 40px "Roboto Condensed"', '700 40px "Roboto Condensed"']
+  await Promise.all(faces.map((f) => document.fonts.load(f, 'AÉé€°✦Œœ')))
+  await document.fonts.ready
+  await Promise.all($$('img').map((i) => i.decode().catch(() => {})))
+
+  build()
+
+  let lastT = null
+  window.__seek = (t) => {
+    tl.seek(t, false)
+    sync()
+    if (RENDER) applyBlur(lastT !== null && Math.abs(t - lastT - 1 / CONFIG.fps) < 1e-6)
+    lastT = t
+  }
+  window.__duration = CONFIG.duration
+  window.__fps = CONFIG.fps
+  window.__ready = true
+
+  if (RENDER) { window.__seek(0); return }
+  layout()
+  addEventListener('resize', layout)
+  if (params.has('t')) {
+    window.__seek(parseFloat(params.get('t')))
+  } else {
+    tl.eventCallback('onUpdate', sync)
+    tl.repeat(-1).play(0)
+  }
+}
+start()
+</script>
+</body>
+</html>

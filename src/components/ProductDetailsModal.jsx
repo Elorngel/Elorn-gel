@@ -390,7 +390,7 @@ export default function ProductDetailsModal({
               onChange={toggleDispoRetrait}
               className="w-4 h-4"
             />
-            <span className="font-body text-sm">Disponible en retrait</span>
+            <span className="font-body text-sm">Disponible en drive</span>
           </label>
           <label className="flex items-center gap-2 mb-4 cursor-pointer">
             <input
@@ -411,7 +411,7 @@ export default function ProductDetailsModal({
           </label>
 
           <label className="block font-tag text-xs uppercase text-muted mb-1">
-            Désignation en mode retrait (optionnel)
+            Désignation en mode drive (optionnel)
           </label>
           <input
             type="text"

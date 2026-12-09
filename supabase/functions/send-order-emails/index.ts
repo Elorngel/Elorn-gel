@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
         from: `Site Bontin <${FROM_EMAIL}>`,
         to: ADMIN_EMAIL,
         reply_to: destinataire || undefined,
-        subject: `Nouvelle commande ${retrait ? 'retrait' : 'livraison'} — ${String(commande.nom_client).slice(0, 80)}${creneau ? ` — ${String(creneau).slice(0, 60)}` : ''}`,
+        subject: `Nouvelle commande ${retrait ? 'drive' : 'livraison'} — ${String(commande.nom_client).slice(0, 80)}${creneau ? ` — ${String(creneau).slice(0, 60)}` : ''}`,
         html: emailAdmin(commande, infos),
       })),
     })
