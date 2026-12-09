@@ -1,0 +1,42 @@
+NOUVEAUX PRIX DU 01/01/2027 — CE QUI N'EST PAS DANS LA LISTE À COLLER
+
+1. ÉCARTS DE PLUS DE 20 % (à confirmer : si c'est bon, collez aussi ces lignes)
+
+• p.2 4 baguettes pizza royale : 10,69 € → 12,99 € (+22 %)
+#a7821503 ; 12,99 ; 4 BAGUETTES PIZZA ROYALE · fiche (4x170g) · avant 10,69 €
+#a7821503/dca445ff ; 6,49 ; 4 BAGUETTES PIZZA ROYALE · 2x170 g (drive) · avant 5,34 €
+#a7821503/bdd7b16f ; 12,99 ; 4 BAGUETTES PIZZA ROYALE · 4x170 g · avant 10,69 €
+
+• p.5 Petites noix de Saint-Jacques : 21,76 € → 28,90 € (+33 %)
+#d3a93761 ; 28,89 ; NOIX DE SAINT-JACQUES · fiche (800 gr) · avant 21,75 €
+#d3a93761/db874ffd ; 28,90 ; NOIX DE SAINT-JACQUES · 800 gr · avant 21,76 €
+#d3a93761/928a58df ; 14,45 ; NOIX DE SAINT-JACQUES · 400 g (drive) · avant 10,88 €
+
+• p.10 Framboises : 10,95 € → 14,95 € (+37 %)
+#0b31f8c1 ; 14,95 ; FRAMBOISES · fiche (1 kg) · avant 10,95 €
+
+• p.10 Mangues : 6,89 € → 8,75 € (+27 %)
+#f6ec42a0 ; 8,75 ; MANGUE MORCEAU · fiche (1 kg) · avant 6,89 €
+
+• p.10 12 petits fours dessert : 10,39 € → 7,59 € (-27 %)
+#836e50ee ; 7,59 ; 12 PETITS FOURS DESSERT · fiche (167 g) · avant 10,39 €
+
+• p.10 12 macarons assortis : 10,45 € → 5,59 € (-47 %)
+#1a0a2cff ; 5,59 ; 12 MACARONS ASSORTIS · fiche (154 gr) · avant 10,45 €
+
+2. CONDITIONNEMENT DIFFÉRENT ENTRE LE SITE ET LE CATALOGUE (à régler à la main dans « Prix à venir »)
+• p.5 Pinces de tourteaux cuites 750g — 27,45 €
+• p.6 Faux filet 600g — 22,49 €
+• p.6 Escalope de veau 600g — 21,40 €
+
+3. DANS LE CATALOGUE MAIS PAS SUR LE SITE
+• p.2 6 galettes saumon poireaux 6x120g — 14,19 €
+• p.3 12 coquilles Saint-Jacques à la bretonne 12x110g — 49,99 €
+• p.4 Hachis parmentier de canard 800g — 9,35 €
+• p.6 Entrecôte de bœuf 600g — 26,80 €
+• p.8 4 steaks hachés de poulet 4x120g — 6,75 €
+• p.10 2 tartelettes au chocolat 2x80g — 4,49 €
+• p.11 Mélange de 16 bâtonnets 16x78,5g — 14,19 €
+• p.12 Jus d'orange des Amériques 1L — 4,49 €
+
+4. PRIX DÉJÀ À JOUR (rien à faire) : 151 produits

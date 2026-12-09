@@ -1,0 +1,91 @@
+#e857682b ; 11,29 ; 6 GALETTES COMPLETES JAMBON/FROMAGE CHAMPIGNON · fiche (6x120 g) · avant 10,69 €
+#ec0603ec ; 12,09 ; 6 GALETTES AUX FRUITS DE MER · fiche (6X120 g) · avant 11,49 €
+#c9b19cc9 ; 9,19 ; 4 FICELLES PICARDES · fiche (4x125 g) · avant 8,69 €
+#ce891ba6 ; 9,39 ; 4 FEUILLETÉS ST JACQUES · fiche (4x110g) · avant 8,89 €
+#7501eb99 ; 8,89 ; 4 PANIERS CHEVRE EPINARD · fiche (4 X 110 g) · avant 8,39 €
+#30680044 ; 8,09 ; 4 PANIERS POULET POIREAUX LARDONS · fiche (4 X 110 g) · avant 7,69 €
+#716287e6 ; 11,39 ; CHOUCROUTE ALSACIENNE · fiche (1 kg) · avant 10,45 €
+#422a3cde ; 13,29 ; PAELLA ROYALE · fiche (900 gr) · avant 12,69 €
+#438a8c7b/ca57b8fd ; 14,25 ; FILET DE TRUITE · 600 gr · avant 14,26 €
+#69e87724 ; 26,50 ; CREVETTES SAUVAGES CUITES · fiche (1 kg) · avant 24,79 €
+#981c1048 ; 21,50 ; LANGOUSTINES CRUES ENTIERES · fiche (1 kg) · avant 18,59 €
+#567fda25 ; 11,09 ; BÂTONNET DE SURIMI · fiche (1 kg) · avant 9,79 €
+#567fda25/f696607b ; 5,54 ; BÂTONNET DE SURIMI · 500g (drive) · avant 4,89 €
+#567fda25/4f7eb6af ; 11,09 ; BÂTONNET DE SURIMI · 1 kg · avant 9,79 €
+#c4b1d987 ; 15,69 ; COEUR DE FILET MERLU · fiche (10x100 g env) · avant 12,89 €
+#c4b1d987/df4ca508 ; 7,85 ; COEUR DE FILET MERLU · 500 gr (drive) · avant 6,45 €
+#c4b1d987/667d6bf0 ; 15,69 ; COEUR DE FILET MERLU · 1 kg · avant 12,89 €
+#4cef388c ; 31,29 ; FILET CABILLAUD · fiche (1 kg) · avant 29,39 €
+#4cef388c/0f265491 ; 15,65 ; FILET CABILLAUD · 500 gr (drive) · avant 14,70 €
+#4cef388c/9aa02c2a ; 31,29 ; FILET CABILLAUD · 1kg · avant 29,39 €
+#69324270 ; 32,29 ; DOS DE CABILLAUD · fiche (800 g) · avant 30,20 €
+#69324270/d479bb1b ; 32,29 ; DOS DE CABILLAUD · 1 kg · avant 30,20 €
+#69324270/722e8a64 ; 38,76 ; DOS DE CABILLAUD · 1,2 kg · avant 36,25 €
+#69324270/f5394f6d ; 25,83 ; DOS DE CABILLAUD · 800 gr · avant 24,16 €
+#eeced344 ; 13,99 ; FILET DE LIMANDE MEUNIERE · fiche (800 gr) · avant 13,09 €
+#eeced344/2ce22083 ; 13,99 ; FILET DE LIMANDE MEUNIERE · 800 gr · avant 13,09 €
+#b81cae5a ; 21,89 ; FILET CABILLAUD PANE FISH AND CHIPS · fiche (1 kg) · avant 20,49 €
+#b24e1d49 ; 30,49 ; NOIX SAINT -JACQUES SAINT-BRIEUC · fiche (500 gr) · avant 29,59 €
+#b24e1d49/162062f2 ; 30,49 ; NOIX SAINT -JACQUES SAINT-BRIEUC · 500 GR · avant 29,59 €
+#b24e1d49/5004eb60 ; 18,29 ; NOIX SAINT -JACQUES SAINT-BRIEUC · 300 GR (drive) · avant 17,75 €
+#2a6954be ; 13,39 ; JAMBON A GRILLER · fiche (1 kg) · avant 10,99 €
+#a02e3b23 ; 13,99 ; ESCALOPE DE POULET · fiche (1 kg) · avant 13,29 €
+#98cc6ba2 ; 5,70 ; CUISSES DE POULET · fiche (1 kg) · avant 5,18 €
+#98cc6ba2/cd2c9d14 ; 5,70 ; CUISSES DE POULET · 1 kg · avant 5,18 €
+#98cc6ba2/2cddd980 ; 11,38 ; CUISSES DE POULET · 2 kg · avant 10,35 €
+#21c246ae ; 16,69 ; AIGUILLETTES DE POULET MARINEES BARBECUE · fiche (1 kg) · avant 15,79 €
+#21c246ae/444ff6c1 ; 8,34 ; AIGUILLETTES DE POULET MARINEES BARBECUE · 500 g (drive) · avant 7,89 €
+#21c246ae/670c514d ; 16,69 ; AIGUILLETTES DE POULET MARINEES BARBECUE · 1 Kg · avant 15,79 €
+#6db2ea88 ; 16,49 ; CUISSE DE POULET FERMIER · fiche (1.5 kg) · avant 15,56 €
+#6db2ea88/9dc75e49 ; 16,48 ; CUISSE DE POULET FERMIER · 1,5 kg · avant 15,55 €
+#5d94d212 ; 7,00 ; AIGUILLETTE DE POULET · fiche (500 g) · avant 6,65 €
+#5d94d212/ddb6916e ; 5,60 ; AIGUILLETTE DE POULET · 400 g (drive) · avant 5,32 €
+#5d94d212/5abca569 ; 8,40 ; AIGUILLETTE DE POULET · 600 g (drive) · avant 7,98 €
+#5d94d212/80c37684 ; 13,99 ; AIGUILLETTE DE POULET · 1 kg · avant 13,30 €
+#5d94d212/751eae61 ; 20,99 ; AIGUILLETTE DE POULET · 1.5 kg · avant 19,95 €
+#c016ef0b ; 9,89 ; 8 CORDON BLEU · fiche (8x125 g) · avant 8,99 €
+#e616a0e1 ; 13,19 ; AIGUILLETTES DE POULET PANE · fiche (1 kg) · avant 12,49 €
+#484f5e60 ; 9,59 ; NUGGETS DE POULET · fiche (1 kg) · avant 9,09 €
+#f79856df ; 18,09 ; MAGRET DE CANARD · fiche (700 gr) · avant 16,95 €
+#f79856df/bda90ad1 ; 9,04 ; MAGRET DE CANARD · 350 GR (drive) · avant 8,47 €
+#f79856df/066b645c ; 18,09 ; MAGRET DE CANARD · 700 GR · avant 16,95 €
+#87911acd ; 9,39 ; RÔTI FONDANT DE DINDE AU BEURRE · fiche (550 g) · avant 8,99 €
+#4142b43e ; 15,39 ; SOT-L Y-LAISSE DE DINDE · fiche (1 kg) · avant 14,59 €
+#4142b43e/ec65467b ; 15,39 ; SOT-L Y-LAISSE DE DINDE · 1 kg · avant 14,59 €
+#4142b43e/32ac014e ; 7,69 ; SOT-L Y-LAISSE DE DINDE · 500 gr (drive) · avant 7,29 €
+#a27e6bc3 ; 2,09 ; JULIENNE DE LEGUMES · fiche (1 kg) · avant 1,89 €
+#74d33f35 ; 3,99 ; LEGUMES POUR POTAGE · fiche (2.5 kg) · avant 3,65 €
+#74d33f35/dd573e3f ; 3,99 ; LEGUMES POUR POTAGE · 2.5 kg · avant 3,65 €
+#94f73461 ; 2,29 ; CHOUX-FLEURS FLEURETTES · fiche (1 kg) · avant 2,09 €
+#abf1ccd2 ; 1,99 ; CAROTTE EN RONDELLES · fiche (1 kg) · avant 1,79 €
+#d8d5e7da ; 1,99 ; POIREAUX EN MORCEAUX · fiche (1 kg) · avant 1,89 €
+#91d8c7f3 ; 2,99 ; PETIT POIS TRÈS FIN · fiche (1 kg) · avant 2,69 €
+#a06e4aee ; 15,79 ; MARRONS ÉPLUCHES · fiche (1 kg) · avant 13,89 €
+#6dbb0649 ; 2,79 ; HARICOTS VERTS EXTRA FINS · fiche (1 kg) · avant 2,59 €
+#c1e27093 ; 2,99 ; CHAMPIGNON EMINCE · fiche (1 kg) · avant 2,85 €
+#38646c71 ; 2,49 ; MÉLANGE WOK BIO · fiche (600 gr) · avant 2,45 €
+#c649368a ; 7,50 ; FRITE ALLUMETTE 7/7 · fiche (2.5 kg) · avant 7,15 €
+#c649368a/58f621d0 ; 7,50 ; FRITE ALLUMETTE 7/7 · 2,5 kg · avant 7,15 €
+#d5ec6a4f ; 7,50 ; FRITE TRADITION 10/10 · fiche (2.5 kg) · avant 6,75 €
+#d5ec6a4f/e0e38fa8 ; 7,50 ; FRITE TRADITION 10/10 · 2,5 kg · avant 6,75 €
+#2b23902e ; 7,50 ; POMMES RISSOLEES · fiche (2.5 kg) · avant 7,35 €
+#89e1c843 ; 3,69 ; POMMES ROSTIES · fiche (1 kg) · avant 3,59 €
+#7c4fb518 ; 3,49 ; POMMES NOISETTES · fiche (1 kg) · avant 3,29 €
+#9dfa50d1 ; 2,79 ; PUREE DE POMMES DE TERRE · fiche (750 g) · avant 2,69 €
+#2f3985f7 ; 4,59 ; FRITES AU FOUR BIO · fiche (1 kg) · avant 4,49 €
+#e4bab3f1 ; 8,49 ; TARTE AUX POMMES 8 PARTS PREDECOUPEES · fiche (950 g) · avant 7,89 €
+#2f47cdfd ; 14,99 ; 5 TARTELETTES AUX FRAMBOISES · fiche (5x110 g) · avant 14,25 €
+#8876f8ad ; 12,49 ; 5 TARTELETTES CITRON MERINGUEE · fiche (5x100 g) · avant 11,79 €
+#a4f0d76f ; 19,89 ; 10 TARTELETTES COEUR FRUITS TATIN · fiche (10x120 g) · avant 18,89 €
+#0279c394 ; 9,29 ; TARTE NORMANDE 8 PARTS PREDECOUPEES · fiche (900 g) · avant 8,79 €
+#af619fa1 ; 9,49 ; TARTE GRILLEE AUX ABRICOTS · fiche (720 gr) · avant 8,89 €
+#a9c3d836 ; 22,59 ; CROUSTILLANT 3 CHOCOLATS · fiche (800 g) · avant 21,95 €
+#1d5da86a ; 7,79 ; 2 PÂTES FEUILLETEE BIO · fiche (2 X 250 g) · avant 7,45 €
+#1d5da86a/a2cb5bb9 ; 3,90 ; 2 PÂTES FEUILLETEE BIO · 1x250g (drive) · avant 3,73 €
+#1d5da86a/9079481e ; 7,79 ; 2 PÂTES FEUILLETEE BIO · 2x250g · avant 7,45 €
+#de242e9b ; 12,09 ; VACHERIN LONG VANILLE FRAMBOISE · fiche (2 l) · avant 12,08 €
+#8dcf5cfd ; 9,55 ; 12 TWIX GLACES · fiche (12x34,2g) · avant 9,54 €
+#8dcf5cfd/0109199a ; 9,55 ; 12 TWIX GLACES · 12x34.2 g · avant 9,54 €
+#49be34aa/5924106a ; 9,60 ; 12 SNICKERS GLACES · 12x45.5 g · avant 9,59 €
+#51af7b80/b1553d01 ; 9,70 ; 12 SNICKERS GOLD GLACES · 12x40.8 g · avant 9,69 €
+#599f5519/0f9f36ac ; 29,99 ; STEAKS HACHES BOUCHERE 15%mg · 12x125 g · avant 29,98 €

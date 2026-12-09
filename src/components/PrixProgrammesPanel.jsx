@@ -111,7 +111,8 @@ export default function PrixProgrammesPanel({ products, refetch }) {
     }
   }
 
-  // Liste collée : une ligne par produit, « code article ; nouveau prix » (ou tabulation, comme depuis Excel).
+  // Liste collée : une ligne par prix, « #produit/conditionnement ; nouveau prix ; commentaire » (références données
+  // par le fichier de prix), ou « code article ; nouveau prix » pour un produit sans conditionnement.
   const lireListe = () => {
     const resultat = liste
       .split('\n')
@@ -119,21 +120,37 @@ export default function PrixProgrammesPanel({ products, refetch }) {
       .filter(Boolean)
       .map((l) => {
         const morceaux = l.split(/[;\t]/).map((x) => x.trim())
-        const code = morceaux[0]
-        const prix = nombre(morceaux[morceaux.length - 1])
-        const p = products.find((x) => x.code_article && String(x.code_article).trim().toLowerCase() === code.toLowerCase())
+        const ref = morceaux[0]
+        const prix = nombre(morceaux[1])
+        let produit = null
+        let variante = null
         let souci = ''
-        if (morceaux.length < 2 || !prix) souci = 'prix illisible'
-        else if (!p) souci = 'code article inconnu'
-        else if (p.variantes?.length) souci = 'a des conditionnements : à programmer avec la recherche ci-dessus'
-        return { ligne: l, code, prix, produit: p, souci }
+        if (ref.startsWith('#')) {
+          const [pid, vid] = ref.slice(1).split('/')
+          produit = products.find((x) => x.id.startsWith(pid))
+          if (produit && vid) {
+            variante = produit.variantes?.find((v) => v.id.startsWith(vid)) || null
+            if (!variante) souci = 'conditionnement introuvable'
+          }
+        } else {
+          produit = products.find((x) => x.code_article && String(x.code_article).trim().toLowerCase() === ref.toLowerCase())
+          if (produit?.variantes?.length) souci = 'a des conditionnements : utilisez les références #… du fichier de prix'
+        }
+        if (morceaux.length < 2 || !prix || prix <= 0) souci = 'prix illisible'
+        else if (!produit) souci = souci || 'produit inconnu'
+        const ancien = produit ? (variante ? variante.prix_livraison : produit.prix_livraison) : null
+        return { ligne: l, ref, prix, produit, variante, ancien, souci }
       })
     setApercuListe(resultat)
   }
 
   const programmerListe = async () => {
     const bons = apercuListe.filter((x) => !x.souci)
-    if (await enregistrer(bons.map((x) => ({ produit_id: x.produit.id, variante_id: null, nouveau_prix: x.prix })))) {
+    if (
+      await enregistrer(
+        bons.map((x) => ({ produit_id: x.produit.id, variante_id: x.variante ? x.variante.id : null, nouveau_prix: x.prix })),
+      )
+    ) {
       setMessage(`✓ ${bons.length} prix programmé${bons.length > 1 ? 's' : ''} depuis la liste.`)
       setListe('')
       setApercuListe(null)
@@ -270,8 +287,9 @@ export default function PrixProgrammesPanel({ products, refetch }) {
             Ou coller une liste (code article ; nouveau prix)
           </summary>
           <p className="font-body text-xs text-muted my-2">
-            Une ligne par produit, par exemple <code>12345 ; 15,69</code> (ou deux colonnes copiées depuis Excel). Seulement
-            pour les produits sans conditionnement : les autres se programment avec la recherche.
+            Une ligne par prix, par exemple <code>#c4b1d987/667d6bf0 ; 15,69 ; commentaire</code> (références du fichier de
+            prix, conditionnements livraison et drive compris) ou <code>12345 ; 15,69</code> avec un code article. La
+            date choisie ci-dessus s'applique à toutes les lignes.
           </p>
           <textarea className={`${champ} w-full h-32 font-mono`} value={liste} onChange={(e) => setListe(e.target.value)} />
           <button type="button" className={`${bouton} mt-2`} onClick={lireListe} disabled={!liste.trim()}>
@@ -283,9 +301,9 @@ export default function PrixProgrammesPanel({ products, refetch }) {
                 <tbody>
                   {apercuListe.map((x, i) => (
                     <tr key={i} className="border-t border-ink/10">
-                      <td className="p-1.5 font-tag text-xs">{x.code}</td>
-                      <td className="p-1.5">{x.produit ? x.produit.nom.trim() : '—'}</td>
-                      <td className="p-1.5">{x.produit ? `${euros(x.produit.prix_livraison)} → ` : ''}{x.prix ? euros(x.prix) : ''}</td>
+                      <td className="p-1.5">{x.produit ? x.produit.nom.replace(/\s+/g, ' ').trim() : x.ref}</td>
+                      <td className="p-1.5 text-xs text-muted">{x.produit ? (x.variante ? x.variante.poids : 'fiche') : ''}</td>
+                      <td className="p-1.5 whitespace-nowrap">{x.ancien != null ? `${euros(x.ancien)} → ` : ''}{x.prix ? euros(x.prix) : ''}</td>
                       <td className={`p-1.5 text-xs ${x.souci ? 'text-rust' : 'text-forest'}`}>{x.souci || 'OK'}</td>
                     </tr>
                   ))}
