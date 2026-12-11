@@ -326,6 +326,22 @@ export default function FetesPanel() {
         onOrdre={(sr, ids) => changer({ ordre: { ...brouillon.ordre, [sr]: ids } })}
       />
 
+      <Cadre titre="Produit des fêtes en rupture">
+        <label className="block max-w-md">
+          <span className={etiquette}>Texte affiché sur la photo (au lieu de « Bientôt de retour »)</span>
+          <input
+            className={champ}
+            value={brouillon.rupture ?? ''}
+            placeholder={FETES_DEFAUT.rupture}
+            onChange={(e) => changer({ rupture: e.target.value })}
+          />
+        </label>
+        <p className="font-body text-[11px] text-muted mt-1">
+          Pour les produits du rayon « Fêtes » cochés « rupture » dans l'onglet Produits. Les autres produits gardent
+          « Bientôt de retour ». Vide = « {FETES_DEFAUT.rupture} ». Pensez à « Enregistrer » en bas.
+        </p>
+      </Cadre>
+
       <Interrupteur settings={settings} updateSettings={updateSettings} modifie={modifie} />
 
       <Cadre titre="Période d'affichage">

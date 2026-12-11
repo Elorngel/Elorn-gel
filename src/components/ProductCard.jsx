@@ -5,12 +5,15 @@ import { getBasePrice, getVarianteAffichee, isProductAvailable, getAvailableVari
 import CroppableImage from './CroppableImage'
 import { urlProduit } from '../lib/adresses'
 import { MENTION_MINEURS } from './MentionAlcool'
+import { useSiteSettings } from '../hooks/useSiteSettings'
+import { texteRupture } from '../lib/fetes'
 
 // prioritaire : carte visible dès l'ouverture (première rangée) → photo chargée sans attendre.
 export default function ProductCard({ product, supplierLogo, prioritaire = false }) {
   const { isPickup, getPickupPrice, discountPercent } = usePriceMode()
   const { addItem } = useCart()
   const [justAdded, setJustAdded] = useState(false)
+  const { settings } = useSiteSettings()
 
   const hasVariants = product.variantes && product.variantes.length > 0
   const availableVariants = hasVariants ? getAvailableVariants(product, isPickup) : []
@@ -65,8 +68,8 @@ export default function ProductCard({ product, supplierLogo, prioritaire = false
 
         {product.en_rupture && (
           <div className="absolute inset-0 bg-ink/70 flex items-center justify-center">
-            <span className="font-tag text-paper text-xs uppercase font-semibold tracking-wide border border-paper/60 px-3 py-1.5">
-              Bientôt de retour
+            <span className="font-tag text-paper text-xs uppercase font-semibold tracking-wide border border-paper/60 px-3 py-1.5 text-center mx-2">
+              {texteRupture(product, settings)}
             </span>
           </div>
         )}

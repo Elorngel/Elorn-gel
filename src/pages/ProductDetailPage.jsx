@@ -16,6 +16,8 @@ import { aller } from '../lib/navigation'
 import { useSeo, nomLisible, resume } from '../lib/seo'
 import { getBasePrice, getVarianteAffichee, isProductAvailable, getAvailableVariants, getPricePerUnitLabel, getDisplayName, parseWeightToKg, parseWeightUnit, getDiscountPercent, isDestockage } from '../lib/pricing'
 import MentionAlcool from '../components/MentionAlcool'
+import { useSiteSettings } from '../hooks/useSiteSettings'
+import { texteRupture } from '../lib/fetes'
 
 export default function ProductDetailPage({ id }) {
   const { product, related, associatedProducts, supplierLogo, loading, error } = useProduct(id)
@@ -26,6 +28,7 @@ export default function ProductDetailPage({ id }) {
   const [activeTab, setActiveTab] = useState('description')
   const [justAdded, setJustAdded] = useState(false)
   const [selectedVariantId, setSelectedVariantId] = useState(null)
+  const { settings } = useSiteSettings()
   // 2e photo (17/11/2026) : affichée en cliquant sur la petite flèche de la photo (ou en glissant le doigt).
   const [photoVue, setPhotoVue] = useState({ id: null, n: 0 })
   const [departDoigt, setDepartDoigt] = useState(null)
@@ -178,7 +181,7 @@ export default function ProductDetailPage({ id }) {
             {product.en_rupture && (
               <div className="absolute inset-0 bg-ink/70 flex items-center justify-center">
                 <span className="font-tag text-paper text-sm uppercase font-semibold tracking-wide border border-paper/60 px-4 py-2">
-                  Bientôt de retour
+                  {texteRupture(product, settings)}
                 </span>
               </div>
             )}
@@ -403,7 +406,7 @@ export default function ProductDetailPage({ id }) {
               </>
             ) : product.en_rupture ? (
               <span className="self-start inline-block font-tag text-[11px] uppercase font-semibold text-rust border border-rust px-2 py-1">
-                Bientôt de retour
+                {texteRupture(product, settings)}
               </span>
             ) : null}
 

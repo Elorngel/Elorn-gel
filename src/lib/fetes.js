@@ -6,7 +6,7 @@
 
 import { dansPeriode } from './periode'
 import { slug } from './adresses'
-import { estDansRayon } from './rayons'
+import { estDansRayon, autresRayons } from './rayons'
 
 export const OR = '#d9b86a'
 
@@ -24,6 +24,8 @@ export const FETES_DEFAUT = {
   rubrique: true,
   // Petites étoiles dorées sur tout le site pendant la période (EtoilesFetes.jsx) ; décochable dans l'admin.
   etoiles: true,
+  // Texte sur la photo d'un produit des fêtes en rupture (11/12/2026), à la place de « Bientôt de retour ».
+  rupture: 'Victime de son succès',
   // Jour visé par le décompte « J - 42 » (le décompte disparaît une fois la date passée).
   date_cible: '2026-12-25',
   // Photos de la bannière (4 au plus) : produit, phrase dorée, nom affiché. Le CONTENU de la rubrique « Les fêtes », lui,
@@ -115,3 +117,11 @@ export function morceauxDate(cle) {
     mois: d.toLocaleDateString('fr-FR', { month: 'long' }),
   }
 }
+
+// Produit rangé dans le rayon « Fêtes » (rayon principal ou « + autre rayon »).
+export const estProduitFetes = (p) => estRayonFetes(p?.categorie) || autresRayons(p).some((r) => estRayonFetes(r.categorie))
+
+// Texte affiché sur un produit en rupture (11/12/2026) : « Victime de son succès » (réglable dans l'onglet Fêtes)
+// pour les produits des fêtes, « Bientôt de retour » pour les autres.
+export const texteRupture = (p, settings) =>
+  estProduitFetes(p) ? contenuFetes(settings?.fetes).rupture?.trim() || FETES_DEFAUT.rupture : 'Bientôt de retour'

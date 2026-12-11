@@ -168,7 +168,7 @@ et de leurs dates (Romuald, 16/11/2026 : visible dès maintenant pour ceux qui v
 (`fetes.sous_rayons`, menu « + les fêtes » par ligne) ont été retirées le même jour.
 Étoiles dorées sur tout le site pendant la période des fêtes (16/11/2026, `EtoilesFetes.jsx`, canvas fixe sans clics, ~22 étoiles
 à 4 branches comme la bannière, descente lente + scintillement ; pas dans l'admin ni si « réduire les animations ») ; case
-`fetes.etoiles` dans l'onglet Fêtes. La neige a été essayée puis refusée par Romuald. Rappel « Passer en Retrait » sorti dans `BandeauRetrait.jsx` (commun aux deux bannières).
+`fetes.etoiles` dans l'onglet Fêtes. La neige a été essayée puis refusée par Romuald. Rupture d'un produit du rayon Fêtes (11/12/2026) : « Victime de son succès » au lieu de « Bientôt de retour » (`texteRupture`/`estProduitFetes` dans fetes.js, réglable `fetes.rupture` dans l'onglet Fêtes ; carte + fiche produit). Rappel « Passer en Retrait » sorti dans `BandeauRetrait.jsx` (commun aux deux bannières).
 **Mode Black Friday** (13/11/2026, `supabase-black-friday.sql`, maquette 2 « ticket de caisse » choisie) : admin → onglet
 « Black Friday » (`BlackPanel.jsx`) : case `parametres_site.black_actif` (prioritaire sur le mode fêtes) → `HeroBlack.jsx`
 remplace la bannière de l'accueil (titre plein + contour, ticket Bontin avec lignes prix barré / prix remisé, « Vous
