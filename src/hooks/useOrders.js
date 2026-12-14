@@ -55,5 +55,20 @@ export function useOrders() {
     }
   }, [])
 
-  return { orders, loading, error, refetch: fetchOrders, updateStatus }
+  // Email « Commande annulée » au client (fonction avis-annulation) : seulement si l'admin a coché la case,
+  // après l'enregistrement du statut « annulee ». Renvoie { ok, destinataire } ou lève une erreur lisible.
+  const envoyerAnnulation = useCallback(async (id, message) => {
+    const { data, error } = await supabase.functions.invoke('avis-annulation', { body: { commandeId: id, message } })
+    if (error) {
+      const detail = await error.context?.json?.().catch(() => null)
+      throw new Error(detail?.erreur || "L'email n'a pas pu partir.")
+    }
+    if (!data?.ok) throw new Error(data?.erreur || "L'email n'a pas pu partir.")
+    if (!data.dejaEnvoye) {
+      setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, email_annulation_le: new Date().toISOString() } : o)))
+    }
+    return data
+  }, [])
+
+  return { orders, loading, error, refetch: fetchOrders, updateStatus, envoyerAnnulation }
 }

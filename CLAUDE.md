@@ -209,6 +209,13 @@ jamais pour les adresses @example.com (test) ; un échec d'envoi ne bloque pas l
 **Paniers abandonnés** (26/11/2026) : suivi e-commerce Matomo (`panierModifie` / `commandeEnregistree` dans
 `src/lib/statistiques.js`, appelés par `CartContext` et `CartPage`) ; anonyme ; nécessite la case « Site e-commerce »
 dans Matomo (Administration → Sites web → Gérer). Rapport : Matomo → E-commerce → Paniers abandonnés.
+**Annulation d'une commande** (14/12/2026, `supabase-annulation.sql`) : statut « Annulée » (`annulee`) dans le menu
+des Commandes de l'admin → fenêtre de confirmation (`FenetreAnnulation` dans `OrdersPanel.jsx`) avec la case « Envoyer
+l'email « Commande annulée » au client » JAMAIS cochée d'office, petit mot facultatif et aperçu exact de l'email
+(gabarit `emailAnnulation`). Envoi par la fonction `avis-annulation` (depuis contact@bontin.fr, admins seulement, commande réellement `annulee`,
+un seul envoi : `commandes.email_annulation_le`). Oubli de la case : bouton « Envoyer l'email d'annulation » dans le détail
+de la commande. Un code promo ou un bon utilisé par une commande annulée reste compté comme utilisé. « Annulée » visible
+dans Mon compte. Aperçu : `docs/apercu-emails/8-annulation.jpg`.
 **Mot de passe oublié** (12/11/2026) : lien sous chaque connexion (`MotDePasseOublie.jsx`) → fonction `mot-de-passe-oublie`
 (email depuis contact@bontin.fr, gabarit `emailMotDePasse`, réponse identique compte ou non, admins exclus, 3/h par adresse
 via `demandes_mot_de_passe`, `supabase-mot-de-passe.sql`) → page `/nouveau-mot-de-passe?jeton=` (`verifyOtp` recovery au

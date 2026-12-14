@@ -13,7 +13,7 @@ import MotDePasseOublie from '../components/MotDePasseOublie'
 import { finPrivilege, privilegeActif } from '../../supabase/functions/_shared/calculCommande.js'
 import ChampMotDePasse from '../components/ChampMotDePasse'
 
-const STATUTS = { nouvelle: 'Reçue', preparee: 'Préparée', livree: 'Livrée / récupérée' }
+const STATUTS = { nouvelle: 'Reçue', preparee: 'Préparée', livree: 'Livrée / récupérée', annulee: 'Annulée' }
 const champ = 'w-full border border-ink/20 p-2 font-body text-sm bg-paper focus:border-forest focus:outline-none'
 const bouton =
   'bg-ink text-paper font-tag text-xs font-semibold uppercase tracking-wide px-4 py-2.5 hover:bg-forest transition-colors disabled:bg-muted'
@@ -149,7 +149,7 @@ function MesCommandes({ userId }) {
                 </span>
               </span>
               <span className="flex items-baseline gap-3">
-                <span className="font-tag text-[11px] uppercase text-forest">{STATUTS[c.statut] || c.statut}</span>
+                <span className={`font-tag text-[11px] uppercase ${c.statut === 'annulee' ? 'text-rust' : 'text-forest'}`}>{STATUTS[c.statut] || c.statut}</span>
                 <span className="font-display text-xl">{Number(c.total).toFixed(2)} €</span>
                 <span className="font-tag text-xs text-muted">{ouverte === c.id ? '▲' : '▼'}</span>
               </span>

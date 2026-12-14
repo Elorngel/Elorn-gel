@@ -301,3 +301,42 @@ export function emailNouveauCompte(client, infos, { parrain, rang } = {}) {
     pied: `Répondre à cet email écrit directement au client (${esc(client.email)}).`,
   })
 }
+
+// Email au client : sa commande est annulée (admin → Commandes → statut « Annulée », case cochée ; fonction
+// avis-annulation, 14/12/2026). `message` = mot facultatif écrit par l'admin dans la fenêtre d'annulation.
+export function emailAnnulation(c, infos, message = '') {
+  const retrait = c.mode === 'retrait'
+  const creneau = retrait ? c.creneau_retrait : c.creneau_livraison
+  const mot = String(message || '').trim()
+  const contenu = `
+    <p style="margin:0 0 12px;">Bonjour ${esc(c.nom_client)},</p>
+    <p style="margin:0 0 18px;">Votre commande n° <strong>${numeroCommande(c)}</strong> est bien <strong>annulée</strong>.
+      Vous n'avez rien à payer : aucun paiement n'avait été fait en ligne.</p>
+    ${
+      mot
+        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.stone};border-left:4px solid ${C.forest};margin:0 0 18px;">
+      <tr><td style="padding:12px 16px;font:15px/1.5 ${TEXTE};">${esc(mot).replace(/\n/g, '<br>')}</td></tr>
+    </table>`
+        : ''
+    }
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid ${C.rust};margin:0 0 20px;">
+      <tr><td style="padding:12px 16px;">
+        <div style="font:bold 11px ${TEXTE};letter-spacing:1.5px;text-transform:uppercase;color:${C.rust};">${retrait ? 'Drive au dépôt' : 'Livraison à domicile'} · annulé</div>
+        ${creneau ? `<div style="font:400 24px/1.15 ${TITRE};color:${C.muted};padding-top:4px;text-decoration:line-through;">${esc(creneau)}</div>` : ''}
+        <div style="font:14px/1.45 ${TEXTE};color:${C.muted};padding-top:4px;">Ce créneau ne vous est plus réservé.</div>
+      </td></tr>
+    </table>
+    <p style="margin:0 0 10px;font:bold 11px ${TEXTE};letter-spacing:1.5px;text-transform:uppercase;color:${C.muted};">Pour rappel, la commande annulée</p>
+    ${tableauProduits(c)}
+    <p style="margin:22px 0 0;">Une envie plus tard ? Le catalogue vous attend, en livraison ou en drive.</p>
+    ${bouton(`${infos.site}/catalogue`, 'Voir le catalogue')}`
+  return cadre({
+    infos,
+    apercu: `Votre commande n° ${numeroCommande(c)} est annulée.`,
+    titre: 'Commande annulée',
+    sousTitre: `Commande n° ${numeroCommande(c)} · passée le ${esc(dateCommande(c))}`,
+    contenu,
+    pied: `Vous n'avez pas demandé cette annulation ? Répondez vite à cet email ou appelez-nous au
+      <a href="tel:${esc(infos.telephone.replace(/\s/g, ''))}" style="color:${C.paper};font-weight:bold;white-space:nowrap;">${esc(infos.telephone).replace(/ /g, '&nbsp;')}</a>.`,
+  })
+}
